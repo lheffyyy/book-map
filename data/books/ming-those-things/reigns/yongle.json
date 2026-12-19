@@ -3,6 +3,8 @@
   "eraName": "永乐",
   "emperor": "朱棣",
   "years": "1402–1424",
+  "lifespan": "1360–1424",
+  "portrait": "images/emperors/yongle.jpg",
   "biography": "朱棣以靖难取得皇位，把都城从南京迁到自己的旧封地北京。他多次亲自北征蒙古，又派船队远航印度洋。大规模工程和战争一起进行，国库因此长期吃紧。他死在最后一次北征的归途上。",
   "events": [
     {
@@ -32,35 +34,115 @@
       "name": "姚广孝",
       "core": true,
       "summary": "燕王府的谋士，法名道衍。靖难前后，他为朱棣筹划过起兵的时机和策略。",
-      "eventIds": ["dengji"]
+      "eventIds": [
+        "dengji"
+      ],
+      "faction": "靖难谋臣",
+      "impact": "给朱棣提供起兵策略，永乐朝的合法性仍要靠后来的文治补上。",
+      "relatesTo": [
+        {
+          "id": "zhu-gaochi",
+          "kind": "ally"
+        },
+        {
+          "id": "zheng-he",
+          "kind": "ally"
+        }
+      ],
+      "rank": 2,
+      "office": "僧录司左善世"
     },
     {
       "id": "zheng-he",
       "name": "郑和",
       "core": true,
       "summary": "原名马三宝，入宫后得到朱棣信用。他统领远洋船队，七次出航。",
-      "eventIds": ["xiyang"]
+      "eventIds": [
+        "xiyang"
+      ],
+      "faction": "内廷宦官",
+      "impact": "七下西洋展示国力，船队停掉之后没有留下海外行政机构。",
+      "relatesTo": [
+        {
+          "id": "yao-guangxiao",
+          "kind": "ally"
+        }
+      ],
+      "rank": 4,
+      "office": "内官监太监"
     },
     {
       "id": "xie-jin",
       "name": "解缙",
       "core": true,
       "summary": "主持《永乐大典》的编纂。后来卷入太子与汉王的储位之争，死在狱中。",
-      "eventIds": ["dadian"]
+      "eventIds": [
+        "dadian"
+      ],
+      "faction": "东宫文臣",
+      "impact": "修典之外卷入储位，说明文臣碰不得太子和汉王的冲突。",
+      "relatesTo": [
+        {
+          "id": "zhu-gaochi",
+          "kind": "ally"
+        },
+        {
+          "id": "xia-yuanji",
+          "kind": "ally"
+        }
+      ],
+      "rank": 2,
+      "office": "翰林学士"
     },
     {
       "id": "zhu-gaochi",
       "name": "朱高炽",
-      "core": false,
+      "core": true,
       "summary": "朱棣长子，被立为太子。父亲北征时由他监国，和汉王朱高煦长期不和。",
-      "eventIds": ["dengji"]
+      "eventIds": [
+        "dengji"
+      ],
+      "faction": "东宫",
+      "impact": "监国让永乐的日常政务没有停摆，也确定了仁宗一系的继承。",
+      "relatesTo": [
+        {
+          "id": "xie-jin",
+          "kind": "ally"
+        },
+        {
+          "id": "xia-yuanji",
+          "kind": "ally"
+        },
+        {
+          "id": "yao-guangxiao",
+          "kind": "ally"
+        }
+      ],
+      "rank": 1,
+      "office": "太子"
     },
     {
       "id": "xia-yuanji",
       "name": "夏原吉",
-      "core": false,
+      "core": true,
       "summary": "长期掌管户部。对连年北征和营建的开销，他几次提出节制。",
-      "eventIds": ["qiandu"]
+      "eventIds": [
+        "qiandu"
+      ],
+      "faction": "户部文臣",
+      "impact": "对北征和营建的花费提出限制，洪熙停航可以追溯到他的财政主张。",
+      "relatesTo": [
+        {
+          "id": "xie-jin",
+          "kind": "ally"
+        },
+        {
+          "id": "zhu-gaochi",
+          "kind": "ally"
+        }
+      ],
+      "rank": 3,
+      "office": "户部尚书"
     }
   ]
 }

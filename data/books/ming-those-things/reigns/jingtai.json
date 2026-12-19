@@ -3,6 +3,8 @@
   "eraName": "景泰",
   "emperor": "朱祁钰",
   "years": "1449–1457",
+  "lifespan": "1428–1457",
+  "portrait": "images/emperors/jingtai.jpg",
   "biography": "朱祁钰在兄长被俘后即位。于谦组织北京保卫战，挡住了也先。朱祁镇被放回后被尊为太上皇，住在南宫。景泰改立自己的儿子为太子，兄弟之间的皇位之争因此留了下来。",
   "events": [
     {
@@ -22,21 +24,61 @@
       "name": "于谦",
       "core": true,
       "summary": "主持北京军务。他认定城门一开，朝廷就会在和战之间失去主动。",
-      "eventIds": ["beijing"]
+      "eventIds": [
+        "beijing"
+      ],
+      "faction": "北京留守",
+      "impact": "北京保卫战保住都城，也使景泰的皇位有了军功基础。",
+      "relatesTo": [
+        {
+          "id": "zhu-qizhen",
+          "kind": "rival"
+        }
+      ],
+      "rank": 3,
+      "office": "兵部尚书"
     },
     {
       "id": "zhu-qizhen",
       "name": "朱祁镇",
       "core": true,
       "summary": "被瓦剌放回后无法复位，以太上皇的身份住在南宫，直到景泰病重。",
-      "eventIds": ["beijing"]
+      "eventIds": [
+        "beijing"
+      ],
+      "faction": "太上皇",
+      "impact": "被放回南宫后成为复位的象征，景泰始终无法除掉这个威胁。",
+      "relatesTo": [
+        {
+          "id": "yu-qian",
+          "kind": "rival"
+        },
+        {
+          "id": "zhu-jianji",
+          "kind": "rival"
+        }
+      ],
+      "rank": 1,
+      "office": "太上皇"
     },
     {
       "id": "zhu-jianji",
       "name": "朱见济",
-      "core": false,
+      "core": true,
       "summary": "景泰的儿子，被立为太子后不久去世，储位再次空了出来。",
-      "eventIds": ["yichu"]
+      "eventIds": [
+        "yichu"
+      ],
+      "faction": "景泰东宫",
+      "impact": "易储把原太子换掉，他早死后储位又空，给夺门留下缺口。",
+      "relatesTo": [
+        {
+          "id": "zhu-qizhen",
+          "kind": "rival"
+        }
+      ],
+      "rank": 1,
+      "office": "太子"
     }
   ]
 }

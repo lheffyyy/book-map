@@ -3,6 +3,8 @@
   "eraName": "万历",
   "emperor": "朱翊钧",
   "years": "1572–1620",
+  "lifespan": "1563–1620",
+  "portrait": "images/emperors/wanli.jpg",
   "biography": "朱翊钧十岁即位。前十年由张居正主持改革，清丈土地并推行一条鞭法。张居正死后，皇帝逐渐不上常朝，又因迟迟不立长子，与群臣争执多年，称为国本之争。同一时期，明朝接连投入宁夏、朝鲜和播州三场大战。",
   "events": [
     {
@@ -27,28 +29,75 @@
       "name": "张居正",
       "core": true,
       "summary": "以首辅身份执政十年。他死后被弹劾抄家，生前所行的许多制度也随之松动。",
-      "eventIds": ["gaige"]
+      "eventIds": [
+        "gaige"
+      ],
+      "faction": "改革内阁",
+      "impact": "考成、清丈和一条鞭改变了税怎么收，他死后改革失去强制力。",
+      "relatesTo": [
+        {
+          "id": "shen-shixing",
+          "kind": "rival"
+        }
+      ],
+      "rank": 2,
+      "office": "内阁首辅"
     },
     {
       "id": "zheng-guifei",
       "name": "郑贵妃",
       "core": true,
       "summary": "皇帝最宠爱的妃子。她的儿子朱常洵被怀疑会取代长子，成为国本之争里的另一方。",
-      "eventIds": ["guoben"]
+      "eventIds": [
+        "guoben"
+      ],
+      "faction": "后宫",
+      "impact": "国本之争把立太子变成皇帝和文官的长期对抗，常朝更荒。",
+      "relatesTo": [
+        {
+          "id": "shen-shixing",
+          "kind": "ally"
+        }
+      ],
+      "rank": 1,
+      "office": "贵妃"
     },
     {
       "id": "li-rusong",
       "name": "李如松",
       "core": true,
       "summary": "李成梁之子，领军进入朝鲜，一度攻克平壤，是三大征里最显眼的前线将领。",
-      "eventIds": ["sanzheng"]
+      "eventIds": [
+        "sanzheng"
+      ],
+      "faction": "边将",
+      "impact": "朝鲜战争把明朝拖进东亚大战，平壤的胜利没有变成对辽东的长期优势。",
+      "relatesTo": [],
+      "rank": 4,
+      "office": "总兵"
     },
     {
       "id": "shen-shixing",
       "name": "申时行",
-      "core": false,
+      "core": true,
       "summary": "张居正之后的首辅。他试图在皇帝和言官之间转圜，国本问题上往往采取拖延。",
-      "eventIds": ["guoben"]
+      "eventIds": [
+        "guoben"
+      ],
+      "faction": "内阁调和派",
+      "impact": "用拖延处理国本，言官和皇帝的冲突没有解决，只是晚了几年。",
+      "relatesTo": [
+        {
+          "id": "zhang-juzheng",
+          "kind": "rival"
+        },
+        {
+          "id": "zheng-guifei",
+          "kind": "ally"
+        }
+      ],
+      "rank": 2,
+      "office": "内阁首辅"
     }
   ]
 }

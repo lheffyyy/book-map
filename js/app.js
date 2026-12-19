@@ -52,7 +52,7 @@ export function renderSidebar(books, activeId) {
     const active = book.id === activeId ? ' is-active' : '';
     return `<a class="book-link${active}" href="#/${escapeHtml(book.id)}">${escapeHtml(book.title)}</a>`;
   }).join('');
-  return `<aside class="sidebar"><div class="brand">book-map</div><div class="sidebar-label">书籍</div>${links}</aside>`;
+  return `<aside class="sidebar"><div class="brand">阅读概览图</div><div class="sidebar-label">书籍</div>${links}</aside>`;
 }
 
 export function renderReignLine(book, reigns) {
@@ -60,37 +60,115 @@ export function renderReignLine(book, reigns) {
     const events = (reign.events || []).map((event) => (
       `<li><strong>${escapeHtml(event.title)}</strong><span>${escapeHtml(event.summary)}</span></li>`
     )).join('');
-    return `<article class="reign-card">
-      <h2><a href="${reignHref(book, reign)}">${escapeHtml(reign.eraName)} · ${escapeHtml(reign.emperor)}</a></h2>
-      <p class="years">${escapeHtml(reign.years)}</p>
-      <p class="biography">${escapeHtml(reign.biography)}</p>
-      <h3>大事记</h3>
-      <ul class="events">${events}</ul>
+    const famous = (reign.people || []).filter((person) => person.core).map((person) => (
+      `<a href="${personHref(book, reign, person)}">${escapeHtml(person.name)}</a>`
+    )).join('、');
+    const portrait = reign.portrait
+      ? `<img class="portrait" src="${escapeHtml(reign.portrait)}" alt="${escapeHtml(reign.emperor)}像">`
+      : '';
+    return `<article class="timeline-item">
+      <div class="timeline-marker"></div>
+      <div class="timeline-side">
+        ${portrait}
+        <h2><a href="${reignHref(book, reign)}">${escapeHtml(reign.eraName)} · ${escapeHtml(reign.emperor)}</a></h2>
+        <p class="lifespan">生卒 ${escapeHtml(reign.lifespan || '')}</p>
+        <p class="years">在位 ${escapeHtml(reign.years || '')}</p>
+        <p class="famous"><span>著名人物</span>${famous}</p>
+      </div>
+      <div class="timeline-main">
+        <h3>人物小结</h3>
+        <p class="biography">${escapeHtml(reign.biography || '')}</p>
+        <h3>大事记</h3>
+        <ul class="events">${events}</ul>
+      </div>
     </article>`;
   }).join('');
-  return `<section class="reign-line">${cards}</section>`;
+  return `<section class="timeline">${cards}</section>`;
 }
 
-export function renderPeople(book, reign, { moreExpanded }) {
+const FACTION_COLORS = ['#8c3a2f', '#2f5d50', '#3d4f7c', '#8a5a2a', '#6b4c7a', '#3f6f8c'];
+
+function factionColor(factions, name) {
+  const index = Math.max(0, factions.indexOf(name));
+  return FACTION_COLORS[index % FACTION_COLORS.length];
+}
+
+function visiblePeople(reign, moreExpanded) {
   const groups = partitionPeople(reign.people || []);
-  const visible = moreExpanded ? [...groups.core, ...groups.more] : groups.core;
-  const chips = visible.map((person) => (
-    `<a class="person-chip" href="${personHref(book, reign, person)}">${escapeHtml(person.name)}</a>`
-  )).join('');
+  return {
+    groups,
+    visible: moreExpanded ? [...groups.core, ...groups.more] : groups.core,
+  };
+}
+
+const RANK_TITLES = {
+  1: '宗藩后宫',
+  2: '内阁辅臣',
+  3: '部院大臣',
+  4: '内廷军将',
+};
+
+function personCard(reign, person) {
+  const deeds = linkedEvents(person, reign.events || []).found;
+  const deedMarkup = deeds.length
+    ? deeds.map((event) => `<li><strong>${escapeHtml(event.title)}</strong><span>${escapeHtml(event.summary)}</span></li>`).join('')
+    : `<li>没有与大事记相连的记录</li>`;
+  const impact = person.impact
+    ? `<h4>对政局的影响</h4><p>${escapeHtml(person.impact)}</p>`
+    : '';
+  return `<article class="minister-card">
+    <h3>${escapeHtml(person.name)}</h3>
+    <p class="faction">${escapeHtml(person.office || '')} · ${escapeHtml(person.faction || '')}</p>
+    <p>${escapeHtml(person.summary || '')}</p>
+    <h4>主要事迹</h4>
+    <ul class="events">${deedMarkup}</ul>
+    ${impact}
+  </article>`;
+}
+
+export function renderPeople(book, reign, options = {}) {
+  const { moreExpanded = false, selectedId = '' } = options;
+  const { groups, visible } = visiblePeople(reign, moreExpanded);
+  const factions = [...new Set(visible.map((person) => person.faction || '未分党派'))];
+  const ranks = [...new Set(visible.map((person) => person.rank || 4))].sort((a, b) => a - b);
+  const levels = ranks.map((rank) => {
+    const boxes = visible.filter((person) => (person.rank || 4) === rank).map((person) => {
+      const selected = person.id === selectedId ? ' is-selected' : '';
+      const color = factionColor(factions, person.faction || '未分党派');
+      return `<li class="org-person">
+        <button type="button" class="org-box${selected}" data-action="select-person" data-person-id="${escapeHtml(person.id)}" style="box-shadow: inset 4px 0 0 ${color}">
+          ${escapeHtml(person.name)}
+          <small>${escapeHtml(person.office || person.faction || '')}</small>
+        </button>
+      </li>`;
+    }).join('');
+    return `<div class="org-level">
+      <div class="org-stem"><span>${escapeHtml(RANK_TITLES[rank] || '其他')}</span></div>
+      <ul class="org-tree">${boxes}</ul>
+    </div>`;
+  }).join('');
+  const selected = visible.find((person) => person.id === selectedId);
+  const card = selected ? personCard(reign, selected) : '';
   const toggle = groups.more.length
     ? `<button type="button" data-action="toggle-more">${moreExpanded ? '收起更多人物' : '更多人物'}</button>`
     : '';
   const empty = groups.core.length === 0 ? renderMessage('这一朝还没有核心人物') : '';
-  const events = (reign.events || []).map((event) => (
-    `<li><strong>${escapeHtml(event.title)}</strong><span>${escapeHtml(event.summary)}</span></li>`
+  const legend = factions.map((faction) => (
+    `<li><i style="background:${factionColor(factions, faction)}"></i>${escapeHtml(faction)}</li>`
   )).join('');
   return `<section class="people-view">
-    <p class="crumb"><a href="#/${escapeHtml(book.id)}">返回主线</a><a href="${reignHref(book, reign)}">${escapeHtml(book.title)} / ${escapeHtml(reign.eraName)}</a></p>
-    <p class="biography">${escapeHtml(reign.biography || '')}</p>
-    <ul class="events">${events}</ul>
-    <div class="people">${chips}</div>
+    <nav class="crumb" aria-label="位置">
+      <a class="crumb-back" href="#/${escapeHtml(book.id)}">返回主线</a>
+      <span class="crumb-here">${escapeHtml(book.title)}<span class="crumb-sep">/</span>${escapeHtml(reign.eraName)}</span>
+    </nav>
+    <div class="org">
+      <div class="org-box is-emperor">${escapeHtml(reign.eraName)} · ${escapeHtml(reign.emperor)}<small>皇帝</small></div>
+      ${levels}
+    </div>
+    <ul class="legend">${legend}</ul>
     ${toggle}
     ${empty}
+    <div class="ministers">${card}</div>
   </section>`;
 }
 
@@ -103,7 +181,10 @@ export function renderPerson(book, reign, person) {
     ? `<div class="relation"><div class="person-name">${escapeHtml(person.name)}</div><div class="relation-line"></div><div class="event-list">${events}</div></div>`
     : `<div class="person-name">${escapeHtml(person.name)}</div>${renderMessage('没有与大事记相连的记录')}`;
   return `<section class="person-view">
-    <p class="crumb"><a href="${reignHref(book, reign)}">返回这一朝</a></p>
+    <nav class="crumb" aria-label="位置">
+      <a class="crumb-back" href="${reignHref(book, reign)}">返回这一朝</a>
+      <span class="crumb-here">${escapeHtml(book.title)}<span class="crumb-sep">/</span>${escapeHtml(reign.eraName)}<span class="crumb-sep">/</span>${escapeHtml(person.name)}</span>
+    </nav>
     ${relation}
     <h3>简介</h3>
     <p class="summary">${escapeHtml(person.summary)}</p>
@@ -124,7 +205,7 @@ async function loadJson(url) {
   return response.json();
 }
 
-const viewState = { key: '', moreExpanded: false };
+const viewState = { key: '', moreExpanded: false, selectedId: '' };
 
 export async function draw(root) {
   let catalog;
@@ -182,6 +263,7 @@ export async function draw(root) {
   if (viewState.key !== key) {
     viewState.key = key;
     viewState.moreExpanded = false;
+    viewState.selectedId = '';
   }
   let reign;
   try {
@@ -208,6 +290,13 @@ export async function draw(root) {
 function start() {
   const root = document.querySelector('#app');
   root.addEventListener('click', (event) => {
+    const select = event.target.closest('[data-action="select-person"]');
+    if (select) {
+      const id = select.dataset.personId;
+      viewState.selectedId = viewState.selectedId === id ? '' : id;
+      draw(root);
+      return;
+    }
     const button = event.target.closest('[data-action="toggle-more"]');
     if (!button) return;
     viewState.moreExpanded = !viewState.moreExpanded;

@@ -3,6 +3,8 @@
   "eraName": "弘治",
   "emperor": "朱祐樘",
   "years": "1487–1505",
+  "lifespan": "1470–1505",
+  "portrait": "images/emperors/hongzhi.jpg",
   "biography": "朱祐樘是成化晚年才得以留在皇帝身边的儿子。他即位后信用刘健、谢迁、李东阳，裁减传奉官和宫廷采买。明朝中叶因此出现一段相对有秩序的时期，后来常被称作弘治中兴。他本人也很少把朝政交给宦官。",
   "events": [
     {
@@ -22,28 +24,93 @@
       "name": "刘健",
       "core": true,
       "summary": "弘治首辅，推动裁革冗滥。正德初年，他又领头要求除去刘瑾。",
-      "eventIds": ["zhengdun", "zhongxing"]
+      "eventIds": [
+        "zhengdun",
+        "zhongxing"
+      ],
+      "faction": "内阁",
+      "impact": "裁掉传奉官，正德初年又因此和刘瑾冲突。",
+      "relatesTo": [
+        {
+          "id": "xie-qian",
+          "kind": "ally"
+        },
+        {
+          "id": "li-dongyang",
+          "kind": "ally"
+        },
+        {
+          "id": "ma-wensheng",
+          "kind": "ally"
+        }
+      ],
+      "rank": 2,
+      "office": "内阁首辅"
     },
     {
       "id": "li-dongyang",
       "name": "李东阳",
       "core": true,
       "summary": "长于诏诰和文书。刘健、谢迁离开内阁之后，他仍留在阁中。",
-      "eventIds": ["zhongxing"]
+      "eventIds": [
+        "zhongxing"
+      ],
+      "faction": "内阁",
+      "impact": "刘健、谢迁去位后他留下，内阁从抗争变成在权宦旁边维持文书。",
+      "relatesTo": [
+        {
+          "id": "liu-jian",
+          "kind": "ally"
+        },
+        {
+          "id": "xie-qian",
+          "kind": "ally"
+        }
+      ],
+      "rank": 2,
+      "office": "内阁大学士"
     },
     {
       "id": "xie-qian",
       "name": "谢迁",
-      "core": false,
+      "core": true,
       "summary": "与刘健、李东阳并称三阁臣，遇事较少妥协，正德初年和刘健一起去位。",
-      "eventIds": ["zhongxing"]
+      "eventIds": [
+        "zhongxing"
+      ],
+      "faction": "内阁",
+      "impact": "和刘健一起拒绝妥协，离开后弘治班底就此拆开。",
+      "relatesTo": [
+        {
+          "id": "liu-jian",
+          "kind": "ally"
+        },
+        {
+          "id": "li-dongyang",
+          "kind": "ally"
+        }
+      ],
+      "rank": 2,
+      "office": "内阁大学士"
     },
     {
       "id": "ma-wensheng",
       "name": "马文升",
-      "core": false,
+      "core": true,
       "summary": "历任兵部和吏部，负责军政考察，是弘治朝少有的长期主持部务的大臣。",
-      "eventIds": ["zhengdun"]
+      "eventIds": [
+        "zhengdun"
+      ],
+      "faction": "部院",
+      "impact": "兵部和吏部的考察仍在部里完成，没有交给宦官。",
+      "relatesTo": [
+        {
+          "id": "liu-jian",
+          "kind": "ally"
+        }
+      ],
+      "rank": 3,
+      "office": "吏部尚书"
     }
   ]
 }

@@ -39,12 +39,15 @@ function readJson(file, errors, label) {
   }
 }
 
-function validateReign(reign, file, errors) {
+function validateReign(reign, file, errors, rootDir) {
   const id = path.basename(file, '.json');
   if (!reign) return;
   if (reign.id !== id) errors.push(`${file} 的 id 与文件名不一致`);
-  for (const field of ['eraName', 'emperor', 'years', 'biography']) {
+  for (const field of ['eraName', 'emperor', 'years', 'lifespan', 'biography', 'portrait']) {
     if (!isNonEmptyString(reign[field])) errors.push(`${id} 缺少 ${field}`);
+  }
+  if (isNonEmptyString(reign.portrait) && !fs.existsSync(path.join(rootDir, reign.portrait))) {
+    errors.push(`${id} 的头像不存在：${reign.portrait}`);
   }
   if (!Array.isArray(reign.events) || reign.events.length === 0) {
     errors.push(`${id} 至少要有一条大事`);
@@ -81,6 +84,17 @@ function validateReign(reign, file, errors) {
       }
     }
   }
+  const knownPeople = new Set((reign.people || []).map((person) => person.id).filter(Boolean));
+  for (const person of reign.people || []) {
+    for (const link of person.relatesTo || []) {
+      if (!knownPeople.has(link.id)) {
+        errors.push(`${id} 的 ${person.name} 指向不存在的人物 ${link.id}`);
+      }
+      if (link.kind !== 'ally' && link.kind !== 'rival') {
+        errors.push(`${id} 的 ${person.name} 与 ${link.id} 的关系必须是 ally 或 rival`);
+      }
+    }
+  }
 }
 
 export function validateData(rootDir) {
@@ -112,7 +126,7 @@ export function validateData(rootDir) {
     for (const reignId of book.reigns) {
       const reignPath = path.join(bookDir, 'reigns', `${reignId}.json`);
       const reign = readJson(reignPath, errors, reignId);
-      validateReign(reign, reignPath, errors);
+      validateReign(reign, reignPath, errors, rootDir);
     }
   }
   return { ok: errors.length === 0, errors };

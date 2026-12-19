@@ -16,6 +16,8 @@ function minimalReign(id) {
     eraName: id,
     emperor: '某帝',
     years: '1–2',
+    lifespan: '1328–1398',
+    portrait: `images/emperors/${id}.jpg`,
     biography: '在位期间的生平。',
     events: [{ id: 'event-1', title: '一件大事', summary: '这件事的摘要。' }],
     people: [
@@ -41,7 +43,11 @@ function writeCatalog(root, reignIds, bookId = 'sample-book') {
     reigns: reignIds,
   });
   for (const id of reignIds) {
-    writeJson(path.join(root, 'data/books/sample/reigns', `${id}.json`), minimalReign(id));
+    const reign = minimalReign(id);
+    writeJson(path.join(root, 'data/books/sample/reigns', `${id}.json`), reign);
+    const portrait = path.join(root, reign.portrait);
+    fs.mkdirSync(path.dirname(portrait), { recursive: true });
+    fs.writeFileSync(portrait, 'img');
   }
 }
 

@@ -3,6 +3,8 @@
   "eraName": "崇祯",
   "emperor": "朱由检",
   "years": "1627–1644",
+  "lifespan": "1611–1644",
+  "portrait": "images/emperors/chongzhen.svg",
   "biography": "朱由检即位后清除魏忠贤和客氏，试图自己批答章奏来挽回局面。他先任用后杀死袁崇焕，又频繁更换内阁和督师。李自成的军队攻入北京时，朱由检在煤山自缢。明朝在北京的朝廷到此结束。",
   "events": [
     {
@@ -32,28 +34,75 @@
       "name": "袁崇焕",
       "core": true,
       "summary": "以督师身份统领辽东，又入京勤王。平台召对之后不久就被下狱，最终被杀。",
-      "eventIds": ["yuan-an"]
+      "eventIds": [
+        "yuan-an"
+      ],
+      "faction": "辽东督师",
+      "impact": "先被用来守辽，再被杀掉，皇帝对边将的不信任压过了军事判断。",
+      "relatesTo": [
+        {
+          "id": "zhou-yanru",
+          "kind": "rival"
+        }
+      ],
+      "rank": 4,
+      "office": "蓟辽督师"
     },
     {
       "id": "zhou-yanru",
       "name": "周延儒",
       "core": true,
       "summary": "两次担任首辅。第二次复出后仍不能稳住军务和言路，被弹劾赐死。",
-      "eventIds": ["huanxiang"]
+      "eventIds": [
+        "huanxiang"
+      ],
+      "faction": "内阁",
+      "impact": "首辅换来换去，没有人能同时稳住军饷和言路。",
+      "relatesTo": [
+        {
+          "id": "yuan-chonghuan",
+          "kind": "rival"
+        },
+        {
+          "id": "li-zicheng",
+          "kind": "rival"
+        }
+      ],
+      "rank": 2,
+      "office": "内阁首辅"
     },
     {
       "id": "li-zicheng",
       "name": "李自成",
       "core": true,
       "summary": "从陕西的驿卒成为大顺军的首领。1644年攻破北京，明朝在京的政权随之瓦解。",
-      "eventIds": ["meishan"]
+      "eventIds": [
+        "meishan"
+      ],
+      "faction": "大顺军",
+      "impact": "攻破北京，明朝在京的朝廷结束。",
+      "relatesTo": [
+        {
+          "id": "zhou-yanru",
+          "kind": "rival"
+        }
+      ],
+      "rank": 4,
+      "office": "大顺军首领"
     },
     {
       "id": "wei-zhongxian",
       "name": "魏忠贤",
-      "core": false,
+      "core": true,
       "summary": "被贬出京后自杀。朝廷仍追治其罪，拆掉各地生祠。",
-      "eventIds": ["chuwei"]
+      "eventIds": [
+        "chuwei"
+      ],
+      "faction": "阉党",
+      "impact": "被清除说明崇祯想换一套人，但除掉阉党并没有换来可用的内阁和军饷。",
+      "relatesTo": [],
+      "rank": 4,
+      "office": "司礼监太监"
     }
   ]
 }
