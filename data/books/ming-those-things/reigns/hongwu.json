@@ -1,0 +1,54 @@
+{
+  "id": "hongwu",
+  "eraName": "洪武",
+  "emperor": "朱元璋",
+  "years": "1368–1398",
+  "biography": "朱元璋从淮西起兵，在群雄中打下金陵，再挥师北上，把元朝赶出大都。称帝之后，他把政务收归皇帝本人，并用严刑整肃官员与功臣。太子朱标早死，皇位后来落到了太孙朱允炆身上。",
+  "events": [
+    {
+      "id": "qibing",
+      "title": "起兵",
+      "summary": "郭子兴死后，朱元璋成为淮西军的首领，以应天为基地陆续兼并陈友谅、张士诚。"
+    },
+    {
+      "id": "jianguo",
+      "title": "建国",
+      "summary": "1368年他在应天称帝，国号大明，同年明军进入大都，元顺帝北走。"
+    },
+    {
+      "id": "feixiang",
+      "title": "废丞相",
+      "summary": "胡惟庸案之后，朱元璋废除中书省和丞相，六部改为直接向皇帝负责。"
+    }
+  ],
+  "people": [
+    {
+      "id": "xu-da",
+      "name": "徐达",
+      "core": true,
+      "summary": "开国第一武臣。他统领主力北伐，攻入大都，之后又长期在北边防备残元。",
+      "eventIds": ["qibing", "jianguo"]
+    },
+    {
+      "id": "liu-ji",
+      "name": "刘基",
+      "core": true,
+      "summary": "早年加入朱元璋幕府，参与立国前后的谋议。他有声望，却没有变成独揽行政的丞相。",
+      "eventIds": ["jianguo"]
+    },
+    {
+      "id": "ma-hou",
+      "name": "马皇后",
+      "core": true,
+      "summary": "从战乱中一路跟到应天。称帝后，她多次劝朱元璋对功臣和亲属留有余地。",
+      "eventIds": ["jianguo"]
+    },
+    {
+      "id": "hu-weiyong",
+      "name": "胡惟庸",
+      "core": false,
+      "summary": "以丞相身份聚揽人事和奏章。案发被杀后，丞相这一职位也被取消。",
+      "eventIds": ["feixiang"]
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "id": "hongzhi",
+  "eraName": "弘治",
+  "emperor": "朱祐樘",
+  "years": "1487–1505",
+  "biography": "朱祐樘是成化晚年才得以留在皇帝身边的儿子。他即位后信用刘健、谢迁、李东阳，裁减传奉官和宫廷采买。明朝中叶因此出现一段相对有秩序的时期，后来常被称作弘治中兴。他本人也很少把朝政交给宦官。",
+  "events": [
+    {
+      "id": "zhengdun",
+      "title": "整顿",
+      "summary": "裁汰传奉官，抑制外戚和宦官凭一纸传旨授官。"
+    },
+    {
+      "id": "zhongxing",
+      "title": "内阁辅政",
+      "summary": "刘健、谢迁、李东阳同时在阁，重要朝议多先经过他们。"
+    }
+  ],
+  "people": [
+    {
+      "id": "liu-jian",
+      "name": "刘健",
+      "core": true,
+      "summary": "弘治首辅，推动裁革冗滥。正德初年，他又领头要求除去刘瑾。",
+      "eventIds": ["zhengdun", "zhongxing"]
+    },
+    {
+      "id": "li-dongyang",
+      "name": "李东阳",
+      "core": true,
+      "summary": "长于诏诰和文书。刘健、谢迁离开内阁之后，他仍留在阁中。",
+      "eventIds": ["zhongxing"]
+    },
+    {
+      "id": "xie-qian",
+      "name": "谢迁",
+      "core": false,
+      "summary": "与刘健、李东阳并称三阁臣，遇事较少妥协，正德初年和刘健一起去位。",
+      "eventIds": ["zhongxing"]
+    },
+    {
+      "id": "ma-wensheng",
+      "name": "马文升",
+      "core": false,
+      "summary": "历任兵部和吏部，负责军政考察，是弘治朝少有的长期主持部务的大臣。",
+      "eventIds": ["zhengdun"]
+    }
+  ]
+}

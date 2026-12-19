@@ -1,0 +1,66 @@
+{
+  "id": "yongle",
+  "eraName": "永乐",
+  "emperor": "朱棣",
+  "years": "1402–1424",
+  "biography": "朱棣以靖难取得皇位，把都城从南京迁到自己的旧封地北京。他多次亲自北征蒙古，又派船队远航印度洋。大规模工程和战争一起进行，国库因此长期吃紧。他死在最后一次北征的归途上。",
+  "events": [
+    {
+      "id": "dengji",
+      "title": "登基",
+      "summary": "进入南京后即皇帝位，改元永乐，建文旧臣遭到大规模清洗。"
+    },
+    {
+      "id": "qiandu",
+      "title": "迁都",
+      "summary": "营建北京十余年，永乐十九年正式迁都，南京仍保留一套中央机构。"
+    },
+    {
+      "id": "xiyang",
+      "title": "下西洋",
+      "summary": "郑和船队七次远航，航线覆盖东南亚、印度洋沿岸直到东非。"
+    },
+    {
+      "id": "dadian",
+      "title": "永乐大典",
+      "summary": "解缙等人奉命编成大型类书，把当时能搜集到的典籍按韵目拆开收录。"
+    }
+  ],
+  "people": [
+    {
+      "id": "yao-guangxiao",
+      "name": "姚广孝",
+      "core": true,
+      "summary": "燕王府的谋士，法名道衍。靖难前后，他为朱棣筹划过起兵的时机和策略。",
+      "eventIds": ["dengji"]
+    },
+    {
+      "id": "zheng-he",
+      "name": "郑和",
+      "core": true,
+      "summary": "原名马三宝，入宫后得到朱棣信用。他统领远洋船队，七次出航。",
+      "eventIds": ["xiyang"]
+    },
+    {
+      "id": "xie-jin",
+      "name": "解缙",
+      "core": true,
+      "summary": "主持《永乐大典》的编纂。后来卷入太子与汉王的储位之争，死在狱中。",
+      "eventIds": ["dadian"]
+    },
+    {
+      "id": "zhu-gaochi",
+      "name": "朱高炽",
+      "core": false,
+      "summary": "朱棣长子，被立为太子。父亲北征时由他监国，和汉王朱高煦长期不和。",
+      "eventIds": ["dengji"]
+    },
+    {
+      "id": "xia-yuanji",
+      "name": "夏原吉",
+      "core": false,
+      "summary": "长期掌管户部。对连年北征和营建的开销，他几次提出节制。",
+      "eventIds": ["qiandu"]
+    }
+  ]
+}

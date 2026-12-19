@@ -1,0 +1,54 @@
+{
+  "id": "jianwen",
+  "eraName": "建文",
+  "emperor": "朱允炆",
+  "years": "1398–1402",
+  "biography": "朱允炆以皇太孙继位，上台就削夺手握重兵的藩王。削藩引来燕王朱棣起兵，战争打了四年。南京城破时宫中起火，建文帝本人从此下落不明。",
+  "events": [
+    {
+      "id": "xuefan",
+      "title": "削藩",
+      "summary": "即位后相继处置周、齐、湘、代、岷等王，最后把矛头指向势力最大的燕王。"
+    },
+    {
+      "id": "jingnan",
+      "title": "靖难",
+      "summary": "朱棣以清君侧为名从北平南下，朝廷几次主力在河北、山东一带战败。"
+    },
+    {
+      "id": "shizong",
+      "title": "宫中起火",
+      "summary": "金川门失守后宫中起火，建文帝是死于火，还是化装出逃，没有定论。"
+    }
+  ],
+  "people": [
+    {
+      "id": "fang-xiaoru",
+      "name": "方孝孺",
+      "core": true,
+      "summary": "建文朝的文学侍从。他拒绝为朱棣起草即位诏书，被杀，亲族也受到牵连。",
+      "eventIds": ["jingnan", "shizong"]
+    },
+    {
+      "id": "zhu-di",
+      "name": "朱棣",
+      "core": true,
+      "summary": "朱元璋第四子，就藩北平。削藩逼到自己头上后，他起兵南下，四年后攻入南京。",
+      "eventIds": ["xuefan", "jingnan"]
+    },
+    {
+      "id": "huang-zicheng",
+      "name": "黄子澄",
+      "core": true,
+      "summary": "力主削藩的文臣。战争爆发后，他参与调兵，却挡不住燕军一步步南下。",
+      "eventIds": ["xuefan"]
+    },
+    {
+      "id": "qi-tai",
+      "name": "齐泰",
+      "core": false,
+      "summary": "兵部尚书，和黄子澄同为削藩的主要推动者，南京失陷后被杀。",
+      "eventIds": ["xuefan", "jingnan"]
+    }
+  ]
+}

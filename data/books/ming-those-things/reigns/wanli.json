@@ -1,0 +1,54 @@
+{
+  "id": "wanli",
+  "eraName": "万历",
+  "emperor": "朱翊钧",
+  "years": "1572–1620",
+  "biography": "朱翊钧十岁即位。前十年由张居正主持改革，清丈土地并推行一条鞭法。张居正死后，皇帝逐渐不上常朝，又因迟迟不立长子，与群臣争执多年，称为国本之争。同一时期，明朝接连投入宁夏、朝鲜和播州三场大战。",
+  "events": [
+    {
+      "id": "gaige",
+      "title": "张居正改革",
+      "summary": "考成法、清丈和一条鞭法改变了官员考核和税粮征收的方式。"
+    },
+    {
+      "id": "guoben",
+      "title": "国本之争",
+      "summary": "皇帝迟迟不立长子朱常洛，朝臣连年上疏，要求册立太子。"
+    },
+    {
+      "id": "sanzheng",
+      "title": "三大征",
+      "summary": "宁夏哱拜、朝鲜抗日援朝和播州杨应龙三场战争在十来年里接连发生。"
+    }
+  ],
+  "people": [
+    {
+      "id": "zhang-juzheng",
+      "name": "张居正",
+      "core": true,
+      "summary": "以首辅身份执政十年。他死后被弹劾抄家，生前所行的许多制度也随之松动。",
+      "eventIds": ["gaige"]
+    },
+    {
+      "id": "zheng-guifei",
+      "name": "郑贵妃",
+      "core": true,
+      "summary": "皇帝最宠爱的妃子。她的儿子朱常洵被怀疑会取代长子，成为国本之争里的另一方。",
+      "eventIds": ["guoben"]
+    },
+    {
+      "id": "li-rusong",
+      "name": "李如松",
+      "core": true,
+      "summary": "李成梁之子，领军进入朝鲜，一度攻克平壤，是三大征里最显眼的前线将领。",
+      "eventIds": ["sanzheng"]
+    },
+    {
+      "id": "shen-shixing",
+      "name": "申时行",
+      "core": false,
+      "summary": "张居正之后的首辅。他试图在皇帝和言官之间转圜，国本问题上往往采取拖延。",
+      "eventIds": ["guoben"]
+    }
+  ]
+}

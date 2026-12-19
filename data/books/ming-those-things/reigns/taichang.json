@@ -1,0 +1,42 @@
+{
+  "id": "taichang",
+  "eraName": "泰昌",
+  "emperor": "朱常洛",
+  "years": "1620",
+  "biography": "朱常洛在万历死后即位，大约一个月就病死。服药、继位和李选侍的去留，立刻变成朝臣互相弹劾的题目。红丸和移宫使这个短命年号没有留下多少政令，却留下了几桩说不完的案子。",
+  "events": [
+    {
+      "id": "hongwan",
+      "title": "红丸",
+      "summary": "皇帝病重时服下鸿胪寺官进献的红丸，随即去世，病因和用药从此争论不休。"
+    },
+    {
+      "id": "yigong",
+      "title": "移宫",
+      "summary": "李选侍住在乾清宫。杨涟等人要求她搬出，以便新皇帝按规制即位。"
+    }
+  ],
+  "people": [
+    {
+      "id": "li-xuanshi",
+      "name": "李选侍",
+      "core": true,
+      "summary": "抚养过天启帝，试图留在乾清宫。群臣把她的去留看成后宫干政的苗头。",
+      "eventIds": ["yigong"]
+    },
+    {
+      "id": "yang-lian",
+      "name": "杨涟",
+      "core": true,
+      "summary": "要求追查红丸的来历，并带头迫使李选侍移宫。他后来在天启朝死于狱中。",
+      "eventIds": ["hongwan", "yigong"]
+    },
+    {
+      "id": "li-kezhuo",
+      "name": "李可灼",
+      "core": false,
+      "summary": "鸿胪寺丞，进献红丸的人。皇帝死后，他成为红丸案里被反复追问的对象。",
+      "eventIds": ["hongwan"]
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "id": "xuande",
+  "eraName": "宣德",
+  "emperor": "朱瞻基",
+  "years": "1425–1435",
+  "biography": "朱瞻基即位不久就亲自平定汉王朱高煦的叛乱，把永乐留下的继承纠纷按了下去。他从交趾撤军，不再维持那块打了多年的远地。内阁在这十年里成为处理日常政务的固定班底。",
+  "events": [
+    {
+      "id": "hanwang",
+      "title": "汉王之乱",
+      "summary": "朱高煦在乐安起兵，朱瞻基亲征，叛乱很快失败。"
+    },
+    {
+      "id": "jiaozhi",
+      "title": "弃交趾",
+      "summary": "明军在交趾连年失利后，朝廷决定撤出，不再把那里当作一个布政司。"
+    }
+  ],
+  "people": [
+    {
+      "id": "zhu-gaoxu",
+      "name": "朱高煦",
+      "core": true,
+      "summary": "朱棣次子，一向不服太子。乐安起兵失败后被拘，不久死去。",
+      "eventIds": ["hanwang"]
+    },
+    {
+      "id": "yang-shiqi",
+      "name": "杨士奇",
+      "core": true,
+      "summary": "主张从交趾收手。宣德朝的诏令和日常裁断，很多经过他的手。",
+      "eventIds": ["jiaozhi"]
+    },
+    {
+      "id": "yang-rong",
+      "name": "杨荣",
+      "core": false,
+      "summary": "随皇帝亲征汉王，负责军前的咨议，也参与战后的边镇安排。",
+      "eventIds": ["hanwang"]
+    }
+  ]
+}

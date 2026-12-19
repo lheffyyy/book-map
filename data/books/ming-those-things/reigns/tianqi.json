@@ -1,0 +1,54 @@
+{
+  "id": "tianqi",
+  "eraName": "天启",
+  "emperor": "朱由校",
+  "years": "1620–1627",
+  "biography": "朱由校热衷木工，朝政落到乳母客氏和司礼监太监魏忠贤手里。东林官员杨涟、左光斗等被逮捕，死在诏狱。辽东方面，袁崇焕曾在宁远挡住努尔哈赤，但朝廷里的厂卫已经压过正常的考察和言路。",
+  "events": [
+    {
+      "id": "kewei",
+      "title": "客魏专权",
+      "summary": "客氏和魏忠贤互相依靠，各地为魏忠贤建生祠，奏疏里常称他为九千岁。"
+    },
+    {
+      "id": "donglin",
+      "title": "东林惨祸",
+      "summary": "杨涟上二十四罪疏之后被逮，东林官员在诏狱中接连死去。"
+    },
+    {
+      "id": "ningyuan",
+      "title": "宁远",
+      "summary": "袁崇焕守宁远，用红夷大炮打退努尔哈赤的围攻。"
+    }
+  ],
+  "people": [
+    {
+      "id": "wei-zhongxian",
+      "name": "魏忠贤",
+      "core": true,
+      "summary": "司礼监太监，又掌东厂。他把反对者一概指为东林党人，生祠和颂功德的奏疏遍及各地。",
+      "eventIds": ["kewei", "donglin"]
+    },
+    {
+      "id": "ke-shi",
+      "name": "客氏",
+      "core": true,
+      "summary": "天启的乳母，出宫之后仍住在宫中。她和魏忠贤互相依靠，成为外朝无法制约的一股势力。",
+      "eventIds": ["kewei"]
+    },
+    {
+      "id": "yang-lian",
+      "name": "杨涟",
+      "core": true,
+      "summary": "以左副都御史弹劾魏忠贤二十四罪。疏上之后他被逮捕，死在狱中。",
+      "eventIds": ["donglin"]
+    },
+    {
+      "id": "yuan-chonghuan",
+      "name": "袁崇焕",
+      "core": false,
+      "summary": "宁远一战使他成为辽东防线上的关键将领。真正督师京师，要到崇祯年间。",
+      "eventIds": ["ningyuan"]
+    }
+  ]
+}
