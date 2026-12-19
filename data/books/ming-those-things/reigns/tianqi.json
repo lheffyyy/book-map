@@ -1,0 +1,121 @@
+{
+  "id": "tianqi",
+  "eraName": "天启",
+  "emperor": "朱由校",
+  "years": "1620–1627",
+  "lifespan": "1605–1627",
+  "portrait": "images/emperors/tianqi.jpg",
+  "biography": "朱由校热衷木工，朝政落到乳母客氏和司礼监太监魏忠贤手里。东林官员杨涟、左光斗等被逮捕，死在诏狱。辽东方面，袁崇焕曾在宁远挡住努尔哈赤，但朝廷里的厂卫已经压过正常的考察和言路。",
+  "events": [
+    {
+      "id": "kewei",
+      "title": "客魏专权",
+      "summary": "客氏和魏忠贤互相依靠，各地为魏忠贤建生祠，奏疏里常称他为九千岁。"
+    },
+    {
+      "id": "donglin",
+      "title": "东林惨祸",
+      "summary": "杨涟上二十四罪疏之后被逮，东林官员在诏狱中接连死去。"
+    },
+    {
+      "id": "ningyuan",
+      "title": "宁远",
+      "summary": "袁崇焕守宁远，用红夷大炮打退努尔哈赤的围攻。"
+    }
+  ],
+  "people": [
+    {
+      "id": "wei-zhongxian",
+      "name": "魏忠贤",
+      "core": true,
+      "summary": "司礼监太监，又掌东厂。他把反对者一概指为东林党人，生祠和颂功德的奏疏遍及各地。",
+      "eventIds": [
+        "kewei",
+        "donglin"
+      ],
+      "faction": "阉党",
+      "impact": "厂卫和生祠压过吏部考察，东林在诏狱里被消灭。",
+      "relatesTo": [
+        {
+          "id": "ke-shi",
+          "kind": "ally"
+        },
+        {
+          "id": "yang-lian",
+          "kind": "rival"
+        },
+        {
+          "id": "yuan-chonghuan",
+          "kind": "rival"
+        }
+      ],
+      "rank": 4,
+      "office": "司礼监太监"
+    },
+    {
+      "id": "ke-shi",
+      "name": "客氏",
+      "core": true,
+      "summary": "天启的乳母，出宫之后仍住在宫中。她和魏忠贤互相依靠，成为外朝无法制约的一股势力。",
+      "eventIds": [
+        "kewei"
+      ],
+      "faction": "阉党",
+      "impact": "乳母留在宫中，和外朝的魏忠贤连成一片，生活圈子替代了常朝。",
+      "relatesTo": [
+        {
+          "id": "wei-zhongxian",
+          "kind": "ally"
+        },
+        {
+          "id": "yang-lian",
+          "kind": "rival"
+        }
+      ],
+      "rank": 1,
+      "office": "奉圣夫人"
+    },
+    {
+      "id": "yang-lian",
+      "name": "杨涟",
+      "core": true,
+      "summary": "以左副都御史弹劾魏忠贤二十四罪。疏上之后他被逮捕，死在狱中。",
+      "eventIds": [
+        "donglin"
+      ],
+      "faction": "东林",
+      "impact": "二十四罪疏之后，弹劾宦官的言路被以党案的方式清除。",
+      "relatesTo": [
+        {
+          "id": "wei-zhongxian",
+          "kind": "rival"
+        },
+        {
+          "id": "ke-shi",
+          "kind": "rival"
+        }
+      ],
+      "rank": 3,
+      "office": "左副都御史"
+    },
+    {
+      "id": "yuan-chonghuan",
+      "name": "袁崇焕",
+      "core": true,
+      "summary": "宁远一战使他成为辽东防线上的关键将领。真正督师京师，要到崇祯年间。",
+      "eventIds": [
+        "ningyuan"
+      ],
+      "faction": "辽东督师",
+      "impact": "宁远证明后金不是不能挡，党案使他无法把防守变成长期国策。",
+      "relatesTo": [
+        {
+          "id": "wei-zhongxian",
+          "kind": "rival"
+        }
+      ],
+      "rank": 4,
+      "office": "宁前道"
+    }
+  ]
+}

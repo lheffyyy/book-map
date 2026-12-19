@@ -1,0 +1,116 @@
+{
+  "id": "chenghua",
+  "eraName": "成化",
+  "emperor": "朱见深",
+  "years": "1464–1487",
+  "lifespan": "1447–1487",
+  "portrait": "images/emperors/chenghua.jpg",
+  "biography": "朱见深在景泰时被废去太子之位，天顺末年复位为太子，随后即位。万贵妃长期受宠，宫廷花费和恩荫很多围绕她展开。汪直设立西厂，侦缉扩到朝臣和民间。荆襄山区的流民起事，也在这二十多年里被反复用兵压下去。",
+  "events": [
+    {
+      "id": "wan",
+      "title": "万贵妃",
+      "summary": "万氏比皇帝年长许多，所生之子早夭，此后后宫子嗣的抚养多有波折。"
+    },
+    {
+      "id": "xichang",
+      "title": "西厂",
+      "summary": "汪直受命设立西厂，缉事范围超出原有的东厂和锦衣卫。"
+    },
+    {
+      "id": "jingxiang",
+      "title": "荆襄流民",
+      "summary": "刘通、李原等人在荆襄山区聚众，明廷几次调大军进山。"
+    }
+  ],
+  "people": [
+    {
+      "id": "wan-guifei",
+      "name": "万贵妃",
+      "core": true,
+      "summary": "以贵妃身份长期占据皇帝的日常生活，后宫和一部分传奉官都受她影响。",
+      "eventIds": [
+        "wan"
+      ],
+      "faction": "后宫",
+      "impact": "后宫和传奉官围绕她展开，皇嗣的抚养也因此波折。",
+      "relatesTo": [
+        {
+          "id": "wang-zhi",
+          "kind": "ally"
+        },
+        {
+          "id": "shang-lu",
+          "kind": "rival"
+        }
+      ],
+      "rank": 1,
+      "office": "贵妃"
+    },
+    {
+      "id": "wang-zhi",
+      "name": "汪直",
+      "core": true,
+      "summary": "幼年入宫的宦官。领西厂时权势一度压过朝臣，后来被调出京城。",
+      "eventIds": [
+        "xichang"
+      ],
+      "faction": "西厂",
+      "impact": "侦缉扩到朝臣，文官用上疏把它压回去，厂卫本身却没有消失。",
+      "relatesTo": [
+        {
+          "id": "wan-guifei",
+          "kind": "ally"
+        },
+        {
+          "id": "shang-lu",
+          "kind": "rival"
+        }
+      ],
+      "rank": 4,
+      "office": "西厂提督"
+    },
+    {
+      "id": "shang-lu",
+      "name": "商辂",
+      "core": true,
+      "summary": "内阁大学士。他上疏要求撤销西厂，是少数公开挡住汪直的大臣。",
+      "eventIds": [
+        "xichang"
+      ],
+      "faction": "内阁",
+      "impact": "公开要求罢西厂，说明成化朝文官仍能挡住宦官的非常机构。",
+      "relatesTo": [
+        {
+          "id": "wang-zhi",
+          "kind": "rival"
+        },
+        {
+          "id": "xiang-zhong",
+          "kind": "ally"
+        }
+      ],
+      "rank": 2,
+      "office": "内阁大学士"
+    },
+    {
+      "id": "xiang-zhong",
+      "name": "项忠",
+      "core": true,
+      "summary": "以兵部尚书身份督师荆襄，用剿抚并用的办法把山区的聚众打散。",
+      "eventIds": [
+        "jingxiang"
+      ],
+      "faction": "兵部",
+      "impact": "荆襄用兵把流民当成叛乱处理，没有变成新的行政体制。",
+      "relatesTo": [
+        {
+          "id": "shang-lu",
+          "kind": "ally"
+        }
+      ],
+      "rank": 3,
+      "office": "兵部尚书"
+    }
+  ]
+}

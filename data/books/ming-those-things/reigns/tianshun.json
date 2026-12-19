@@ -1,0 +1,116 @@
+{
+  "id": "tianshun",
+  "eraName": "天顺",
+  "emperor": "朱祁镇",
+  "years": "1457–1464",
+  "lifespan": "1427–1464",
+  "portrait": "images/emperors/yingzong.jpg",
+  "biography": "景泰病重时，石亨、徐有贞等人夜开长安门，把南宫里的太上皇送回奉天殿。朱祁镇复位，改元天顺。于谦被杀。夺门的功臣随后又因权势过重被清算。他的第二次在位，从一场政变开始。",
+  "events": [
+    {
+      "id": "duomen",
+      "title": "夺门",
+      "summary": "石亨、曹吉祥、徐有贞趁景泰病重，把太上皇从南宫接出，宣布复位。"
+    },
+    {
+      "id": "shaqian",
+      "title": "杀于谦",
+      "summary": "复位之后于谦被加上谋逆的罪名处死，北京保卫战的主持者因此丧命。"
+    }
+  ],
+  "people": [
+    {
+      "id": "shi-heng",
+      "name": "石亨",
+      "core": true,
+      "summary": "手握京营的将领。夺门后封公，门下奔竞，几年后被下狱。",
+      "eventIds": [
+        "duomen",
+        "shaqian"
+      ],
+      "faction": "夺门功臣",
+      "impact": "复位靠将领夜开城门，朝廷的合法性从保卫战转到政变。",
+      "relatesTo": [
+        {
+          "id": "xu-youzhen",
+          "kind": "ally"
+        },
+        {
+          "id": "cao-jixiang",
+          "kind": "ally"
+        },
+        {
+          "id": "yu-qian",
+          "kind": "rival"
+        }
+      ],
+      "rank": 3,
+      "office": "忠国公"
+    },
+    {
+      "id": "xu-youzhen",
+      "name": "徐有贞",
+      "core": true,
+      "summary": "以治河和天文闻名，是夺门的主要谋划者。复位后他与石亨争权，很快失势。",
+      "eventIds": [
+        "duomen"
+      ],
+      "faction": "夺门文臣",
+      "impact": "为政变提供文辞和时机，事后又与石亨争权，功臣集团很快分裂。",
+      "relatesTo": [
+        {
+          "id": "shi-heng",
+          "kind": "ally"
+        },
+        {
+          "id": "yu-qian",
+          "kind": "rival"
+        }
+      ],
+      "rank": 2,
+      "office": "内阁大学士"
+    },
+    {
+      "id": "yu-qian",
+      "name": "于谦",
+      "core": true,
+      "summary": "被处死，家产被抄。他的平反要等到成化年间。",
+      "eventIds": [
+        "shaqian"
+      ],
+      "faction": "北京留守",
+      "impact": "被杀之后，主张坚守的一派被清除，边务改由夺门诸人把持。",
+      "relatesTo": [
+        {
+          "id": "shi-heng",
+          "kind": "rival"
+        },
+        {
+          "id": "xu-youzhen",
+          "kind": "rival"
+        }
+      ],
+      "rank": 3,
+      "office": "兵部尚书"
+    },
+    {
+      "id": "cao-jixiang",
+      "name": "曹吉祥",
+      "core": true,
+      "summary": "宦官，与石亨同为夺门参与者。后来因侄儿曹钦谋反被杀。",
+      "eventIds": [
+        "duomen"
+      ],
+      "faction": "宦官",
+      "impact": "宦官和武将一起完成复位，后来曹钦谋反又证明这批人不能共享权力。",
+      "relatesTo": [
+        {
+          "id": "shi-heng",
+          "kind": "ally"
+        }
+      ],
+      "rank": 4,
+      "office": "司礼监太监"
+    }
+  ]
+}

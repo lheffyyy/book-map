@@ -1,0 +1,9 @@
+{
+  "books": [
+    {
+      "id": "ming-those-things",
+      "title": "明朝那些事儿",
+      "bookFile": "data/books/ming-those-things/book.json"
+    }
+  ]
+}

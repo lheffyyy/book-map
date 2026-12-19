@@ -1,0 +1,85 @@
+{
+  "id": "taichang",
+  "eraName": "泰昌",
+  "emperor": "朱常洛",
+  "years": "1620",
+  "lifespan": "1582–1620",
+  "portrait": "images/emperors/taichang.jpg",
+  "biography": "朱常洛在万历死后即位，大约一个月就病死。服药、继位和李选侍的去留，立刻变成朝臣互相弹劾的题目。红丸和移宫使这个短命年号没有留下多少政令，却留下了几桩说不完的案子。",
+  "events": [
+    {
+      "id": "hongwan",
+      "title": "红丸",
+      "summary": "皇帝病重时服下鸿胪寺官进献的红丸，随即去世，病因和用药从此争论不休。"
+    },
+    {
+      "id": "yigong",
+      "title": "移宫",
+      "summary": "李选侍住在乾清宫。杨涟等人要求她搬出，以便新皇帝按规制即位。"
+    }
+  ],
+  "people": [
+    {
+      "id": "li-xuanshi",
+      "name": "李选侍",
+      "core": true,
+      "summary": "抚养过天启帝，试图留在乾清宫。群臣把她的去留看成后宫干政的苗头。",
+      "eventIds": [
+        "yigong"
+      ],
+      "faction": "后宫",
+      "impact": "想留在乾清宫，被看成后宫干政，移宫后客氏更容易填上这个空位。",
+      "relatesTo": [
+        {
+          "id": "yang-lian",
+          "kind": "rival"
+        }
+      ],
+      "rank": 1,
+      "office": "选侍"
+    },
+    {
+      "id": "yang-lian",
+      "name": "杨涟",
+      "core": true,
+      "summary": "要求追查红丸的来历，并带头迫使李选侍移宫。他后来在天启朝死于狱中。",
+      "eventIds": [
+        "hongwan",
+        "yigong"
+      ],
+      "faction": "东林",
+      "impact": "红丸和移宫都由他追问，这些案子后来成为打击东林的借口。",
+      "relatesTo": [
+        {
+          "id": "li-xuanshi",
+          "kind": "rival"
+        },
+        {
+          "id": "li-kezhuo",
+          "kind": "rival"
+        }
+      ],
+      "rank": 3,
+      "office": "给事中"
+    },
+    {
+      "id": "li-kezhuo",
+      "name": "李可灼",
+      "core": true,
+      "summary": "鸿胪寺丞，进献红丸的人。皇帝死后，他成为红丸案里被反复追问的对象。",
+      "eventIds": [
+        "hongwan"
+      ],
+      "faction": "医官",
+      "impact": "红丸把皇帝的死因变成党争材料，治病的人被写成政争的一方。",
+      "relatesTo": [
+        {
+          "id": "yang-lian",
+          "kind": "rival"
+        }
+      ],
+      "rank": 4,
+      "office": "鸿胪寺丞"
+    }
+  ]
+}

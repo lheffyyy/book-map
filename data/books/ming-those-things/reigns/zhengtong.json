@@ -1,0 +1,93 @@
+{
+  "id": "zhengtong",
+  "eraName": "正统",
+  "emperor": "朱祁镇",
+  "years": "1435–1449",
+  "lifespan": "1427–1464",
+  "portrait": "images/emperors/yingzong.jpg",
+  "biography": "朱祁镇九岁即位，年号正统。宦官王振逐渐左右朝会和用人。正统十四年，皇帝在王振怂恿下亲征瓦剌，大军在土木堡溃败，朱祁镇被俘。他的第一次在位，结束在塞外的营帐里。",
+  "events": [
+    {
+      "id": "wangzhen",
+      "title": "王振专权",
+      "summary": "王振以司礼监太监干预票拟和人事，公侯见他常常要行礼。"
+    },
+    {
+      "id": "tumu",
+      "title": "土木之变",
+      "summary": "亲征部队在土木堡缺水溃散，朱祁镇被瓦剌俘虏，王振死于军中。"
+    }
+  ],
+  "people": [
+    {
+      "id": "wang-zhen",
+      "name": "王振",
+      "core": true,
+      "summary": "从皇帝幼年就随侍左右。他把亲征说成可以震慑瓦剌的壮举，结果把皇帝送进了俘虏营。",
+      "eventIds": [
+        "wangzhen",
+        "tumu"
+      ],
+      "faction": "宦官",
+      "impact": "司礼监可以左右票拟，土木之变则打断了皇帝亲征的神话。",
+      "relatesTo": [
+        {
+          "id": "yu-qian",
+          "kind": "rival"
+        },
+        {
+          "id": "zhu-qiyu",
+          "kind": "rival"
+        }
+      ],
+      "rank": 4,
+      "office": "司礼监太监"
+    },
+    {
+      "id": "yu-qian",
+      "name": "于谦",
+      "core": true,
+      "summary": "土木败讯传到北京后，他以兵部侍郎主持军务，反对把朝廷再迁往南京。",
+      "eventIds": [
+        "tumu"
+      ],
+      "faction": "兵部文臣",
+      "impact": "拒绝南迁，为景泰守北京准备了政治和军事立场。",
+      "relatesTo": [
+        {
+          "id": "wang-zhen",
+          "kind": "rival"
+        },
+        {
+          "id": "zhu-qiyu",
+          "kind": "ally"
+        }
+      ],
+      "rank": 3,
+      "office": "兵部侍郎"
+    },
+    {
+      "id": "zhu-qiyu",
+      "name": "朱祁钰",
+      "core": true,
+      "summary": "郕王。兄长被俘后监国，不久在群臣推动下即皇帝位。",
+      "eventIds": [
+        "tumu"
+      ],
+      "faction": "郕王府",
+      "impact": "兄长被俘后由他监国，明朝没有立刻失去可以发号施令的中枢。",
+      "relatesTo": [
+        {
+          "id": "yu-qian",
+          "kind": "ally"
+        },
+        {
+          "id": "wang-zhen",
+          "kind": "rival"
+        }
+      ],
+      "rank": 1,
+      "office": "郕王"
+    }
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "id": "hongxi",
+  "eraName": "洪熙",
+  "emperor": "朱高炽",
+  "years": "1424–1425",
+  "lifespan": "1378–1425",
+  "portrait": "images/emperors/hongxi.jpg",
+  "biography": "朱高炽做了二十多年太子，即位不到一年就去世。他叫停下西洋和继续北征，开始平反靖难之后的一些案子，把注意力放回赋税和刑狱。短短的洪熙，是永乐扩张之后的一次刹车。",
+  "events": [
+    {
+      "id": "kuanzheng",
+      "title": "宽政",
+      "summary": "释放一批建文旧案的家属，并减免永乐末年积累下来的苛派。"
+    },
+    {
+      "id": "tinghang",
+      "title": "停止下西洋",
+      "summary": "下令停掉郑和船队的远航，把物资从对外舰队转回内地。"
+    }
+  ],
+  "people": [
+    {
+      "id": "xia-yuanji",
+      "name": "夏原吉",
+      "core": true,
+      "summary": "重新受到信用，主持削减开支。停航和缓征，都有他的主张在里面。",
+      "eventIds": [
+        "kuanzheng",
+        "tinghang"
+      ],
+      "faction": "宽政文臣",
+      "impact": "把永乐的扩张支出按下来，停航和减派是这一年最实在的政绩。",
+      "relatesTo": [
+        {
+          "id": "yang-shiqi",
+          "kind": "ally"
+        }
+      ],
+      "rank": 3,
+      "office": "户部尚书"
+    },
+    {
+      "id": "yang-shiqi",
+      "name": "杨士奇",
+      "core": true,
+      "summary": "从太子官僚进入新皇帝的决策圈。洪熙之后，他成为内阁里待得最久的人之一。",
+      "eventIds": [
+        "kuanzheng"
+      ],
+      "faction": "内阁",
+      "impact": "从太子官变成阁臣，内阁从此成为没有丞相名号的政务中枢。",
+      "relatesTo": [
+        {
+          "id": "xia-yuanji",
+          "kind": "ally"
+        },
+        {
+          "id": "yang-rong",
+          "kind": "ally"
+        }
+      ],
+      "rank": 2,
+      "office": "内阁大学士"
+    },
+    {
+      "id": "yang-rong",
+      "name": "杨荣",
+      "core": true,
+      "summary": "永乐时就随驾出征。洪熙一年里，他继续参与边务和诏令的起草。",
+      "eventIds": [
+        "tinghang"
+      ],
+      "faction": "内阁",
+      "impact": "边务仍由他参与，说明这一年停的是远航和再北征，不是边防。",
+      "relatesTo": [
+        {
+          "id": "yang-shiqi",
+          "kind": "ally"
+        }
+      ],
+      "rank": 2,
+      "office": "内阁大学士"
+    }
+  ]
+}

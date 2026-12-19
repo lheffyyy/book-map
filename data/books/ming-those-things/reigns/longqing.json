@@ -1,0 +1,93 @@
+{
+  "id": "longqing",
+  "eraName": "隆庆",
+  "emperor": "朱载垕",
+  "years": "1567–1572",
+  "lifespan": "1537–1572",
+  "portrait": "images/emperors/longqing.jpg",
+  "biography": "朱载垕在位六年。高拱和张居正先后主持朝政，与宣大总督王崇古一起，对蒙古俺答汗达成封贡和互市。北方边镇的大规模战争暂时缓和。海禁也比嘉靖晚年松动，私人海上贸易得到一部分合法出口。",
+  "events": [
+    {
+      "id": "fenggong",
+      "title": "俺答封贡",
+      "summary": "明朝封俺答为顺义王，在边境开设互市，换取他约束诸部不再大举入塞。"
+    },
+    {
+      "id": "kaiguan",
+      "title": "隆庆开关",
+      "summary": "在福建月港等地允许部分私人海船纳税出海，改变了嘉靖年间的严厉海禁。"
+    }
+  ],
+  "people": [
+    {
+      "id": "gao-gong",
+      "name": "高拱",
+      "core": true,
+      "summary": "兼掌吏部的内阁大学士，推动对俺答的和议，也大力整顿边镇的官员。",
+      "eventIds": [
+        "fenggong"
+      ],
+      "faction": "内阁吏部",
+      "impact": "俺答封贡把北疆从连年入塞改成互市，内阁也直接管考察。",
+      "relatesTo": [
+        {
+          "id": "zhang-juzheng",
+          "kind": "ally"
+        },
+        {
+          "id": "wang-chonggu",
+          "kind": "ally"
+        }
+      ],
+      "rank": 2,
+      "office": "内阁兼吏部尚书"
+    },
+    {
+      "id": "zhang-juzheng",
+      "name": "张居正",
+      "core": true,
+      "summary": "隆庆时已经入阁。封贡和边饷的筹划多有他参与，真正独揽朝政要到万历初年。",
+      "eventIds": [
+        "fenggong",
+        "kaiguan"
+      ],
+      "faction": "内阁",
+      "impact": "封贡有他一份筹划，真正独揽要到万历，隆庆只是把班底放进内阁。",
+      "relatesTo": [
+        {
+          "id": "gao-gong",
+          "kind": "ally"
+        },
+        {
+          "id": "wang-chonggu",
+          "kind": "ally"
+        }
+      ],
+      "rank": 2,
+      "office": "内阁大学士"
+    },
+    {
+      "id": "wang-chonggu",
+      "name": "王崇古",
+      "core": true,
+      "summary": "宣大总督，直接与俺答方面谈判。封贡的具体条款，是在他的防区里谈成的。",
+      "eventIds": [
+        "fenggong"
+      ],
+      "faction": "边镇督抚",
+      "impact": "封贡的条款在宣大谈成，边镇可以靠互市而不只靠战功。",
+      "relatesTo": [
+        {
+          "id": "gao-gong",
+          "kind": "ally"
+        },
+        {
+          "id": "zhang-juzheng",
+          "kind": "ally"
+        }
+      ],
+      "rank": 3,
+      "office": "宣大总督"
+    }
+  ]
+}

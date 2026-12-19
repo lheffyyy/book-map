@@ -1,0 +1,123 @@
+{
+  "id": "jiajing",
+  "eraName": "嘉靖",
+  "emperor": "朱厚熜",
+  "years": "1521–1567",
+  "lifespan": "1507–1567",
+  "portrait": "images/emperors/jiajing.jpg",
+  "biography": "朱厚熜从藩王世子入继大统，坚持追尊生父，与群臣爆发大礼议。中年以后他久居西苑修斋，常朝停顿，严嵩长期掌握内阁。海瑞买棺上疏，直指皇帝不问朝政。东南沿海的倭寇，则在胡宗宪、戚继光手里逐渐平定。",
+  "events": [
+    {
+      "id": "dali",
+      "title": "大礼议",
+      "summary": "群臣要求皇帝称孝宗为皇考，朱厚熜坚持尊自己的生父兴献王。"
+    },
+    {
+      "id": "yansong",
+      "title": "严嵩专权",
+      "summary": "严嵩父子把持内阁多年，吏部和兵部的许多任命要经过他们。"
+    },
+    {
+      "id": "hairui",
+      "title": "海瑞上疏",
+      "summary": "海瑞以户部主事身份上疏，批评斋醮、官员贪污和皇帝长期不上朝。"
+    },
+    {
+      "id": "wokou",
+      "title": "倭寇",
+      "summary": "东南沿海连年受倭乱侵扰，戚继光在浙江、福建练出专门的营兵。"
+    }
+  ],
+  "people": [
+    {
+      "id": "yang-tinghe",
+      "name": "杨廷和",
+      "core": true,
+      "summary": "迎立嘉靖的首辅。他主张皇帝继承孝宗的统绪，因议礼被罢。",
+      "eventIds": [
+        "dali"
+      ],
+      "faction": "迎立旧臣",
+      "impact": "想让嘉靖继承孝宗的统绪，失败后首辅不能再规定皇帝认谁做父亲。",
+      "relatesTo": [
+        {
+          "id": "zhang-cong",
+          "kind": "rival"
+        }
+      ],
+      "rank": 2,
+      "office": "内阁首辅"
+    },
+    {
+      "id": "yan-song",
+      "name": "严嵩",
+      "core": true,
+      "summary": "长期担任首辅。儿子严世蕃招权纳贿，父子后来都被清算。",
+      "eventIds": [
+        "yansong"
+      ],
+      "faction": "严党",
+      "impact": "世宗修斋时，内阁和吏兵二部的任命长期经过严氏。",
+      "relatesTo": [
+        {
+          "id": "hai-rui",
+          "kind": "rival"
+        }
+      ],
+      "rank": 2,
+      "office": "内阁首辅"
+    },
+    {
+      "id": "hai-rui",
+      "name": "海瑞",
+      "core": true,
+      "summary": "上疏之前先买好棺材。他被关进诏狱，皇帝死后才出狱。",
+      "eventIds": [
+        "hairui"
+      ],
+      "faction": "言官",
+      "impact": "上疏把斋醮和不上朝说成皇帝的责任，人下了狱，制度没有改。",
+      "relatesTo": [
+        {
+          "id": "yan-song",
+          "kind": "rival"
+        }
+      ],
+      "rank": 3,
+      "office": "户部主事"
+    },
+    {
+      "id": "qi-jiguang",
+      "name": "戚继光",
+      "core": true,
+      "summary": "在浙江编练戚家军，于台州等地多次击败倭寇，后来又被调到北方守边。",
+      "eventIds": [
+        "wokou"
+      ],
+      "faction": "东南军将",
+      "impact": "倭寇从沿海的常年溃败变成可以打败的营兵问题。",
+      "relatesTo": [],
+      "rank": 4,
+      "office": "总兵"
+    },
+    {
+      "id": "zhang-cong",
+      "name": "张璁",
+      "core": true,
+      "summary": "支持皇帝尊崇生父，因此从一名中层官员进入内阁，成为大礼议的获胜一方。",
+      "eventIds": [
+        "dali"
+      ],
+      "faction": "议礼新贵",
+      "impact": "支持尊崇生父的人进入内阁，大礼议的赢家变成新的朝廷班底。",
+      "relatesTo": [
+        {
+          "id": "yang-tinghe",
+          "kind": "rival"
+        }
+      ],
+      "rank": 2,
+      "office": "内阁大学士"
+    }
+  ]
+}

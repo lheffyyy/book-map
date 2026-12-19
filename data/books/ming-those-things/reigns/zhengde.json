@@ -1,0 +1,112 @@
+{
+  "id": "zhengde",
+  "eraName": "正德",
+  "emperor": "朱厚照",
+  "years": "1505–1521",
+  "lifespan": "1491–1521",
+  "portrait": "images/emperors/zhengde.jpg",
+  "biography": "朱厚照不好常朝，在豹房游乐，又喜欢以大将军的名义巡游边镇。刘瑾在他早期掌握司礼监，垮台后朝局并没有安定下来。宁王朱宸濠在南昌起兵，被王守仁迅速打败。皇帝死在北归途中，没有儿子。",
+  "events": [
+    {
+      "id": "liujin",
+      "title": "刘瑾",
+      "summary": "刘瑾和东宫旧人结成“八虎”，一度控制票拟、厂卫和官员任免。"
+    },
+    {
+      "id": "chenhao",
+      "title": "宸濠之乱",
+      "summary": "宁王在南昌起兵，沿江东下。王守仁攻取他的后方，叛乱一个多月即告失败。"
+    },
+    {
+      "id": "baofang",
+      "title": "豹房",
+      "summary": "皇帝在禁城西侧另建豹房，朝会和玩乐都常常离开文华殿。"
+    }
+  ],
+  "people": [
+    {
+      "id": "liu-jin",
+      "name": "刘瑾",
+      "core": true,
+      "summary": "司礼监太监。失势后被凌迟，抄家时从他家里起出大量金银。",
+      "eventIds": [
+        "liujin"
+      ],
+      "faction": "八虎宦官",
+      "impact": "司礼监一度压过内阁，他死后皇帝仍不回常朝，权力只是换到豹房和边将。",
+      "relatesTo": [
+        {
+          "id": "jiang-bin",
+          "kind": "rival"
+        },
+        {
+          "id": "wang-shouren",
+          "kind": "rival"
+        }
+      ],
+      "rank": 4,
+      "office": "司礼监太监"
+    },
+    {
+      "id": "wang-shouren",
+      "name": "王守仁",
+      "core": true,
+      "summary": "以都御史身份平定宁王。军务之外，他后来讲致良知，影响远远超出这次平叛。",
+      "eventIds": [
+        "chenhao"
+      ],
+      "faction": "地方文臣",
+      "impact": "平宁王证明督抚可以迅速平叛，朝廷却没有因此让他主持朝政。",
+      "relatesTo": [
+        {
+          "id": "zhu-chenhao",
+          "kind": "rival"
+        },
+        {
+          "id": "liu-jin",
+          "kind": "rival"
+        }
+      ],
+      "rank": 3,
+      "office": "都御史"
+    },
+    {
+      "id": "jiang-bin",
+      "name": "江彬",
+      "core": true,
+      "summary": "边将出身，引导皇帝巡边和居住豹房。正德死后被清除。",
+      "eventIds": [
+        "baofang"
+      ],
+      "faction": "边将幸臣",
+      "impact": "把皇帝从文华殿引到边镇和豹房，正德死后这批人被清除。",
+      "relatesTo": [
+        {
+          "id": "liu-jin",
+          "kind": "rival"
+        }
+      ],
+      "rank": 4,
+      "office": "左都督"
+    },
+    {
+      "id": "zhu-chenhao",
+      "name": "朱宸濠",
+      "core": true,
+      "summary": "宁王，久有异志。起兵后没有站稳南昌，沿江东下时后方已经被王守仁占领。",
+      "eventIds": [
+        "chenhao"
+      ],
+      "faction": "宁王府",
+      "impact": "藩王再次起兵失败，朝廷对宗室更猜忌，却没有解决皇帝不视朝。",
+      "relatesTo": [
+        {
+          "id": "wang-shouren",
+          "kind": "rival"
+        }
+      ],
+      "rank": 1,
+      "office": "宁王"
+    }
+  ]
+}
