@@ -4,6 +4,21 @@
       "id": "ming-those-things",
       "title": "明朝那些事儿",
       "bookFile": "data/books/ming-those-things/book.json"
+    },
+    {
+      "id": "war-and-peace",
+      "title": "战争与和平",
+      "bookFile": "data/books/war-and-peace/book.json"
+    },
+    {
+      "id": "anna-karenina",
+      "title": "安娜·卡列尼娜",
+      "bookFile": "data/books/anna-karenina/book.json"
+    },
+    {
+      "id": "uncle-toms-cabin",
+      "title": "汤姆叔叔的小屋",
+      "bookFile": "data/books/uncle-toms-cabin/book.json"
     }
   ]
 }

@@ -1,0 +1,646 @@
+{
+  "meta": {
+    "schemaVersion": "1.1.0-static",
+    "description": "ChronoAtlas 静态历史书脉。书目挂在它所写的年份上，出版年单独标出。"
+  },
+  "tracks": {
+    "china": { "id": "china", "label": "中国", "short": "中", "group": "asia", "color": "#8C2D19", "bg": "#F7E7E3" },
+    "us": { "id": "us", "label": "美国", "short": "美", "group": "americas", "color": "#8A5A1A", "bg": "#F5EDE0" },
+    "france": { "id": "france", "label": "法国", "short": "法", "group": "europe", "color": "#1E4D5C", "bg": "#E3EFF2" },
+    "uk": { "id": "uk", "label": "英国", "short": "英", "group": "europe", "color": "#334E68", "bg": "#E6ECF2" },
+    "russia": { "id": "russia", "label": "俄国", "short": "俄", "group": "europe", "color": "#5C2B4D", "bg": "#F2E5EE" },
+    "germany": { "id": "germany", "label": "德国", "short": "德", "group": "europe", "color": "#4A5538", "bg": "#ECF0E4" },
+    "italy": { "id": "italy", "label": "意大利", "short": "意", "group": "europe", "color": "#7A4928", "bg": "#F5EAE2" }
+  },
+  "regions": [
+    { "id": "asia", "label": "亚洲", "countries": ["china"] },
+    { "id": "europe", "label": "欧洲", "countries": ["france", "uk", "russia", "germany", "italy"] },
+    { "id": "americas", "label": "美洲", "countries": ["us"] }
+  ],
+  "scopes": [
+    { "id": "all", "label": "全部粒度" },
+    { "id": "dynasty", "label": "朝代全景", "badge": "通代/全景" },
+    { "id": "period", "label": "时期切口", "badge": "年号/时期" },
+    { "id": "event", "label": "事件聚焦", "badge": "单事/局部" }
+  ],
+  "eras": [
+    {
+      "id": "cn-sui",
+      "track": "china",
+      "name": "隋",
+      "span": "581 – 618",
+      "startYear": 581,
+      "endYear": 618,
+      "summary": "581 年杨坚代周，589 年灭陈。大业年间开运河，618 年炀帝在江都去世，隋亡。",
+      "events": [
+        { "id": "sui-unify", "title": "开皇平陈", "year": "589" },
+        { "id": "sui-canal", "title": "开通大运河", "year": "605–610" }
+      ]
+    },
+    {
+      "id": "cn-tang",
+      "track": "china",
+      "name": "唐",
+      "span": "618 – 907",
+      "startYear": 618,
+      "endYear": 907,
+      "summary": "618 年李渊称帝。贞观、开元是盛世的两段，755 年安史之乱后转入藩镇时期，907 年唐亡。",
+      "events": [
+        { "id": "tang-zhenguan", "title": "贞观到开元", "year": "627–741" },
+        { "id": "tang-anshi", "title": "安史之乱", "year": "755–763" }
+      ]
+    },
+    {
+      "id": "cn-fivedynasties",
+      "track": "china",
+      "name": "五代十国",
+      "span": "907 – 960",
+      "startYear": 907,
+      "endYear": 960,
+      "summary": "中原五个短朝代接连改元，南方另有十国。960 年赵匡胤代周，五代结束。",
+      "events": [
+        { "id": "five-chaos", "title": "中原改朝与契丹南下", "year": "907–947" },
+        { "id": "five-shizhou", "title": "高平之战与柴荣整顿", "year": "954–959" }
+      ]
+    },
+    {
+      "id": "cn-song",
+      "track": "china",
+      "name": "宋",
+      "span": "960 – 1279",
+      "startYear": 960,
+      "endYear": 1279,
+      "summary": "960 年建宋，1127 年靖康之变后政府迁到临安，1279 年崖山之后宋亡。",
+      "events": [
+        { "id": "song-reform", "title": "庆历新政与熙宁变法", "year": "1043–1085" },
+        { "id": "song-xuanhe", "title": "宣和年间的民变", "year": "1119–1121" },
+        { "id": "song-jingkang", "title": "靖康之变", "year": "1126–1127" }
+      ]
+    },
+    {
+      "id": "cn-yuan",
+      "track": "china",
+      "name": "元",
+      "span": "1271 – 1368",
+      "startYear": 1271,
+      "endYear": 1368,
+      "summary": "1271 年忽必烈定国号为大元，1279 年灭宋。1368 年明军进入大都。",
+      "events": [
+        { "id": "yuan-province", "title": "定国号与行省", "year": "1271–1294" },
+        { "id": "yuan-decline", "title": "河患与元末民变", "year": "1344–1368" }
+      ]
+    },
+    {
+      "id": "cn-ming",
+      "track": "china",
+      "name": "明",
+      "span": "1368 – 1644",
+      "startYear": 1368,
+      "endYear": 1644,
+      "summary": "1368 年朱元璋在应天称帝，1644 年崇祯在北京自尽，明朝在北京的朝廷结束。",
+      "events": [
+        { "id": "ming-jingnan", "title": "靖难之役与迁都北京", "year": "1399–1421" },
+        { "id": "ming-jiajing", "title": "嘉靖一朝", "year": "1522–1566" },
+        { "id": "ming-zhang", "title": "张居正改革", "year": "1573–1582" },
+        { "id": "ming-1587", "title": "万历十五年", "year": "1587" }
+      ]
+    },
+    {
+      "id": "cn-qing",
+      "track": "china",
+      "name": "清",
+      "span": "1644 – 1912",
+      "startYear": 1644,
+      "endYear": 1912,
+      "summary": "1636 年皇太极改国号为清，1644 年清军入关。这里从入关算起，到 1912 年宣统退位。",
+      "events": [
+        { "id": "qing-kangqian", "title": "康雍乾", "year": "1662–1795" },
+        { "id": "qing-late", "title": "鸦片战争到戊戌", "year": "1840–1898" }
+      ]
+    },
+    {
+      "id": "fr-revolution",
+      "track": "france",
+      "name": "大革命前夜与革命",
+      "span": "1775 – 1799",
+      "startYear": 1775,
+      "endYear": 1799,
+      "summary": "《双城记》从 1775 年写起。1789 年攻占巴士底狱，恐怖统治在 1793 到 1794 年，1799 年雾月政变结束这段革命政府。",
+      "events": [
+        { "id": "fr-bastille", "title": "攻占巴士底狱与《人权宣言》", "year": "1789" },
+        { "id": "fr-terror", "title": "恐怖时期", "year": "1793–1794" }
+      ]
+    },
+    {
+      "id": "fr-restoration",
+      "track": "france",
+      "name": "复辟与七月王朝",
+      "span": "1814 – 1848",
+      "startYear": 1814,
+      "endYear": 1848,
+      "summary": "1814 年波旁复辟，中间夹着 1815 年的百日王朝。1830 年七月革命之后是七月王朝，1848 年结束。1832 年的街垒属于《悲惨世界》，不是《基督山伯爵》。",
+      "events": [
+        { "id": "fr-hundred-days", "title": "百日王朝", "year": "1815" },
+        { "id": "fr-bourbon", "title": "波旁复辟", "year": "1815–1830" },
+        { "id": "fr-july", "title": "七月王朝", "year": "1830–1848" }
+      ]
+    },
+    {
+      "id": "uk-industrial",
+      "track": "uk",
+      "name": "维多利亚前期的工业城镇",
+      "span": "1837 – 1867",
+      "startYear": 1837,
+      "endYear": 1867,
+      "summary": "维多利亚女王 1837 年即位。工厂、煤烟和济贫是这几十年城市生活的底子，《艰难时世》写的就是这个当下。",
+      "events": [
+        { "id": "uk-coke", "title": "工业城镇里的劳资冲突", "year": "1854" }
+      ]
+    },
+    {
+      "id": "ru-napoleon",
+      "track": "russia",
+      "name": "拿破仑战争中的俄国",
+      "span": "1805 – 1820",
+      "startYear": 1805,
+      "endYear": 1820,
+      "summary": "从 1805 年奥斯特利茨到 1812 年莫斯科，再到小说尾声的 1820 年前后。1861 年废除农奴制不在这段里面。",
+      "events": [
+        { "id": "ru-1812", "title": "博罗季诺与莫斯科大火", "year": "1812" }
+      ]
+    },
+    {
+      "id": "de-weimar",
+      "track": "germany",
+      "name": "魏玛共和国",
+      "span": "1918 – 1933",
+      "startYear": 1918,
+      "endYear": 1933,
+      "summary": "1918 年帝制结束，1933 年共和国终结。《柏林亚历山大广场》写的是 1927 到 1929 年的柏林。",
+      "events": [
+        { "id": "de-berlin", "title": "魏玛晚期的柏林", "year": "1927–1929" }
+      ]
+    },
+    {
+      "id": "it-renaissance",
+      "track": "italy",
+      "name": "意大利战争中的城邦",
+      "span": "1494 – 1559",
+      "startYear": 1494,
+      "endYear": 1559,
+      "summary": "1494 年法国入侵意大利，1559 年卡托-康布雷齐和约结束这一轮意大利战争。1870 年的统一是另一段历史。",
+      "events": [
+        { "id": "it-prince", "title": "《君主论》写成", "year": "1513" }
+      ]
+    },
+    {
+      "id": "us-roaring",
+      "track": "us",
+      "name": "咆哮的二十年代",
+      "span": "1920 – 1929",
+      "startYear": 1920,
+      "endYear": 1929,
+      "summary": "禁酒令从 1920 年开始。《了不起的盖茨比》的故事发生在 1922 年夏天，书于 1925 年出版，没有写到 1929 年的崩盘。",
+      "events": [
+        { "id": "us-gatsby", "title": "1922 年的长岛与禁酒令", "year": "1922" }
+      ]
+    }
+  ],
+  "books": [
+    {
+      "id": "ming-chaoshi",
+      "title": "《明朝那些事儿》",
+      "originalTitle": "Those Events in the Ming Dynasty",
+      "author": "当年明月",
+      "pubYear": "2006–2009年",
+      "track": "china",
+      "crossTracks": [],
+      "primaryEraId": "cn-ming",
+      "scope": "dynasty",
+      "yearRange": [1368, 1644],
+      "eventIds": ["ming-jingnan", "ming-jiajing", "ming-zhang", "ming-1587"],
+      "historicalAnchor": "明代全景，从洪武到崇祯",
+      "spineColor": "#8C2D19",
+      "accentColor": "#E0BA74",
+      "coverImage": "images/covers/ming-those-things.jpg",
+      "background": "网络连载从 2006 年写到 2009 年，顺着十六帝把明朝从头讲到 1644 年。它是通代书，用来先看完整条时间，不是某一朝的专书。",
+      "characters": [
+        { "id": "zhu-yuanzhang", "name": "朱元璋", "role": "开国皇帝", "note": "1368 年在应天称帝，把皇权和基层控制收得很紧。" },
+        { "id": "zhang-juzheng", "name": "张居正", "role": "万历初年的首辅", "note": "1573 年起主持改革，1582 年去世。一条鞭法在他任上推向全国。" }
+      ],
+      "deeds": [
+        { "year": "1368年", "title": "应天称帝", "impact": "明朝从此算起，到 1644 年北京的朝廷结束。" },
+        { "year": "1421年", "title": "正式迁都北京", "impact": "靖难在 1402 年结束，都城北迁要到永乐末年才完成。" }
+      ]
+    },
+    {
+      "id": "daming-1566",
+      "title": "《大明王朝1566》",
+      "originalTitle": "Da Ming Wang Chao 1566",
+      "author": "刘和平",
+      "pubYear": "2007年",
+      "track": "china",
+      "crossTracks": [],
+      "primaryEraId": "cn-ming",
+      "scope": "period",
+      "yearRange": [1566, 1566],
+      "eventIds": ["ming-jiajing"],
+      "historicalAnchor": "戏剧里的嘉靖四十五年，不是嘉靖全朝的编年",
+      "spineColor": "#6D2216",
+      "accentColor": "#D6A85A",
+      "background": "电视剧和同名小说把场景收在嘉靖四十五年，也就是 1566 年。嘉靖在位是 1522 到 1566 年，死于公历 1567 年 1 月。剧里的改稻为桑是虚构的政策线，不能当成这一年发生过的全国政令。",
+      "characters": [
+        { "id": "jiajing", "name": "嘉靖帝朱厚熜", "role": "皇帝", "note": "1522 年即位，长期在西苑修道，内阁和言路仍绕着他转。" },
+        { "id": "hai-rui", "name": "海瑞", "role": "户部主事", "note": "1566 年上《治安疏》，把批评直接写给皇帝。" },
+        { "id": "yan-song", "name": "严嵩", "role": "前内阁首辅", "note": "严嵩在 1562 年已经倒台。剧把严党的余势留在 1566 年的官场里。" }
+      ],
+      "deeds": [
+        { "year": "1565年", "title": "剧中的改稻为桑", "impact": "这是剧本用来写财政和官场的虚构情节，不是嘉靖朝实行过的国策。" },
+        { "year": "1566年", "title": "海瑞上《治安疏》", "impact": "疏文是真的。嘉靖死在这一年的农历年底，公历已是 1567 年 1 月。" }
+      ]
+    },
+    {
+      "id": "wanli-1587",
+      "title": "《万历十五年》",
+      "originalTitle": "1587, a Year of No Significance",
+      "author": "黄仁宇",
+      "pubYear": "1981年（英文初版）",
+      "track": "china",
+      "crossTracks": [],
+      "primaryEraId": "cn-ming",
+      "scope": "event",
+      "yearRange": [1587, 1587],
+      "eventIds": ["ming-1587", "ming-zhang"],
+      "historicalAnchor": "1587 年这一年，并回看已经去世的张居正",
+      "spineColor": "#592015",
+      "accentColor": "#C9A25B",
+      "background": "英文初版是 1981 年，中文版在次年。书把 1587 年当作几乎没有大事的一年，用来看万历、申时行、海瑞、戚继光和李贽。张居正死于 1582 年，书是在他身后回看那场改革，不是把改革写成 1587 年的新闻。",
+      "characters": [
+        { "id": "shen-shixing", "name": "申时行", "role": "首辅", "note": "1587 年他在首辅位子上，尽量不把皇帝和言官顶死。" },
+        { "id": "li-zhi", "name": "李贽", "role": "思想家", "note": "这一年他已经在写和讲那些不被正统喜欢的话。" }
+      ],
+      "deeds": [
+        { "year": "1582年", "title": "张居正去世", "impact": "改革的主持者在 1587 年之前五年已经不在。书用这一年来看身后的局面。" },
+        { "year": "1587年", "title": "万历十五年", "impact": "黄仁宇选这一年，是因为它表面上没有改朝换代的大事。" }
+      ]
+    },
+    {
+      "id": "sui-history",
+      "title": "《隋书》",
+      "originalTitle": "Book of Sui",
+      "author": "魏征 等",
+      "pubYear": "636年（纪传）",
+      "track": "china",
+      "crossTracks": [],
+      "primaryEraId": "cn-sui",
+      "scope": "dynasty",
+      "yearRange": [581, 618],
+      "eventIds": ["sui-unify", "sui-canal"],
+      "historicalAnchor": "唐初所修的隋代纪传，志的部分要到 656 年才齐",
+      "spineColor": "#7A291B",
+      "accentColor": "#D6B06A",
+      "background": "纪传在贞观十年，也就是 636 年，由魏征领衔进上。书覆盖隋一代，从 581 年到 618 年。十志后来补齐，不能把整部书都说成 636 年完成。",
+      "characters": [
+        { "id": "yang-jian", "name": "隋文帝杨坚", "role": "开国皇帝", "note": "581 年称帝，589 年灭陈，把选举和三省的架子定下来。" }
+      ],
+      "deeds": [
+        { "year": "589年", "title": "灭陈", "impact": "南北朝的分裂到这一年结束。" },
+        { "year": "636年", "title": "纪传进上", "impact": "这是唐人写的隋史，不是隋代当时的记录。" }
+      ]
+    },
+    {
+      "id": "tang-tongjian",
+      "title": "《资治通鉴·唐纪》",
+      "originalTitle": "Zizhi Tongjian, Tang annals",
+      "author": "司马光",
+      "pubYear": "1084年",
+      "track": "china",
+      "crossTracks": [],
+      "primaryEraId": "cn-tang",
+      "scope": "dynasty",
+      "yearRange": [618, 907],
+      "eventIds": ["tang-zhenguan", "tang-anshi"],
+      "historicalAnchor": "《资治通鉴》里的唐代部分，全书进呈于 1084 年",
+      "spineColor": "#8C2D19",
+      "accentColor": "#E0BA74",
+      "background": "《资治通鉴》在 1084 年进呈，记事从战国写到 959 年。这里只取其中的唐纪，也就是 618 到 907 年。它是宋代写成的编年，不是唐代的原书。",
+      "characters": [
+        { "id": "tang-taizong", "name": "唐太宗", "role": "皇帝", "note": "626 年即位。贞观年间的纳谏，是后世写唐史时最常停下来的一段。" }
+      ],
+      "deeds": [
+        { "year": "755年", "title": "安史之乱爆发", "impact": "唐纪后半的财政和藩镇，都从这一年改道。" }
+      ]
+    },
+    {
+      "id": "five-dynasties-note",
+      "title": "《新五代史》",
+      "originalTitle": "Historical Records of the Five Dynasties",
+      "author": "欧阳修",
+      "pubYear": "1077年刊行",
+      "track": "china",
+      "crossTracks": [],
+      "primaryEraId": "cn-fivedynasties",
+      "scope": "dynasty",
+      "yearRange": [907, 960],
+      "eventIds": ["five-chaos", "five-shizhou"],
+      "historicalAnchor": "五代，907 到 960 年",
+      "spineColor": "#692418",
+      "accentColor": "#C9A462",
+      "background": "欧阳修私撰，大约在 1053 年写定，1072 年他去世后由朝廷取出，1077 年刊行。记事是中原五代，从 907 年到 960 年，不是十国全史。",
+      "characters": [
+        { "id": "chai-rong", "name": "周世宗柴荣", "role": "皇帝", "note": "954 年在高平打败北汉和辽的军队，随后裁军。" }
+      ],
+      "deeds": [
+        { "year": "954年", "title": "高平之战", "impact": "后周由此稳住，也为 960 年的宋初留下一支军队。" }
+      ]
+    },
+    {
+      "id": "shuihu-song",
+      "title": "《水浒传》",
+      "originalTitle": "Water Margin",
+      "author": "施耐庵 / 罗贯中",
+      "pubYear": "明代定型",
+      "track": "china",
+      "crossTracks": [],
+      "primaryEraId": "cn-song",
+      "scope": "event",
+      "yearRange": [1119, 1121],
+      "eventIds": ["song-xuanhe"],
+      "historicalAnchor": "北宋宣和年间，约 1119 到 1121 年",
+      "spineColor": "#7A271B",
+      "accentColor": "#DFB66B",
+      "background": "小说把梁山写在宣和年间。历史上的宋江活动也在这一段，大约 1121 年前后。现存较完整的本子到明代才定型。靖康之变是 1126 到 1127 年，在这个故事之后，不挂在这本书上。",
+      "characters": [
+        { "id": "song-jiang", "name": "宋江", "role": "梁山头领", "note": "小说里的宋江后来接受招安。史书里的宋江只留下很短的记载。" }
+      ],
+      "deeds": [
+        { "year": "约1121年", "title": "宣和年间的宋江", "impact": "小说用这一小段官逼民反，不负责讲述 1127 年的汴京陷落。" }
+      ]
+    },
+    {
+      "id": "yuan-history",
+      "title": "《元史》",
+      "originalTitle": "History of Yuan",
+      "author": "宋濂 等",
+      "pubYear": "1370年",
+      "track": "china",
+      "crossTracks": [],
+      "primaryEraId": "cn-yuan",
+      "scope": "dynasty",
+      "yearRange": [1271, 1368],
+      "eventIds": ["yuan-province", "yuan-decline"],
+      "historicalAnchor": "从定国号到明军入大都，1271 到 1368 年",
+      "spineColor": "#5D2418",
+      "accentColor": "#D4B06A",
+      "background": "洪武三年，1370 年，宋濂等人用不到一年修成。国号「元」从 1271 年算起。书里也包括 1271 年之前的蒙古先世，那一部分早于这个朝代名。",
+      "characters": [
+        { "id": "kublai", "name": "元世祖忽必烈", "role": "皇帝", "note": "1271 年定国号，1279 年灭宋，1294 年去世。" }
+      ],
+      "deeds": [
+        { "year": "1271年", "title": "定国号为大元", "impact": "这个朝代在中国史上的起点，取的是国号，不是成吉思汗称汗的 1206 年。" }
+      ]
+    },
+    {
+      "id": "honglou-qing",
+      "title": "《红楼梦》",
+      "originalTitle": "Dream of the Red Chamber",
+      "author": "曹雪芹",
+      "pubYear": "1791年（程甲本）",
+      "track": "china",
+      "crossTracks": [],
+      "primaryEraId": "cn-qing",
+      "scope": "period",
+      "yearRange": [1736, 1763],
+      "eventIds": ["qing-kangqian"],
+      "historicalAnchor": "乾隆前中期的世家生活，不是逐年的编年",
+      "spineColor": "#8C2D19",
+      "accentColor": "#E0BA74",
+      "background": "曹雪芹大约在乾隆年间写这部书，1763 年左右去世。一百二十回的程甲本刊于 1791 年。小说没有写明故事发生在哪一年，读起来是鼎盛期的一个贵族家庭，所以挂在 1736 到 1763 年，而不是把 1791 年当成故事发生的年份。",
+      "characters": [
+        { "id": "jia-baoyu", "name": "贾宝玉", "role": "贾府公子", "note": "小说用他看这个家族怎么把繁华过完。" }
+      ],
+      "deeds": [
+        { "year": "1791年", "title": "程甲本刊行", "impact": "这是最早的一百二十回印本。此前长期以抄本流传。" }
+      ]
+    },
+    {
+      "id": "tale-of-two-cities",
+      "title": "《双城记》",
+      "originalTitle": "A Tale of Two Cities",
+      "author": "查尔斯·狄更斯",
+      "pubYear": "1859年",
+      "track": "france",
+      "crossTracks": ["uk"],
+      "primaryEraId": "fr-revolution",
+      "scope": "event",
+      "yearRange": [1775, 1794],
+      "eventIds": ["fr-bastille", "fr-terror"],
+      "historicalAnchor": "从 1775 年写到 1793–1794 年的恐怖时期",
+      "spineColor": "#1E4D5C",
+      "accentColor": "#D8B467",
+      "background": "1859 年出版。故事从 1775 年的伦敦和巴黎写起，经过 1789 年的巴士底狱，结束在恐怖时期的断头台。作者是英国人，历史现场主要在法国。",
+      "characters": [
+        { "id": "carton", "name": "悉尼·卡尔顿", "role": "律师", "note": "在恐怖时期代替达奈走上断头台。" },
+        { "id": "defarge", "name": "得伐石太太", "role": "酒馆主人", "note": "把家族的旧账做成一份处决名单。" }
+      ],
+      "deeds": [
+        { "year": "1775年", "title": "故事开始", "impact": "书的第一页就写明是 1775 年，早于巴士底狱十四年。" },
+        { "year": "1793年", "title": "巴黎的死刑", "impact": "卡尔顿赴死的场面放在恐怖时期，不是 1789 年当天。" }
+      ]
+    },
+    {
+      "id": "count-of-monte-cristo",
+      "title": "《基督山伯爵》",
+      "originalTitle": "Le Comte de Monte-Cristo",
+      "author": "大仲马",
+      "pubYear": "1844–1846年",
+      "track": "france",
+      "crossTracks": ["italy"],
+      "primaryEraId": "fr-restoration",
+      "scope": "period",
+      "yearRange": [1815, 1838],
+      "eventIds": ["fr-hundred-days", "fr-bourbon", "fr-july"],
+      "historicalAnchor": "1815 年入狱，报复的高潮约在 1838 年",
+      "spineColor": "#254E5A",
+      "accentColor": "#E2C07D",
+      "background": "1844 到 1846 年连载。唐泰斯在 1815 年百日王朝期间被捕，囚禁十四年，逃出后的报复写到七月王朝，高潮大约在 1838 年。1832 年六月的巴黎街垒是雨果《悲惨世界》里的场面，这本书没有写那场起义。",
+      "characters": [
+        { "id": "dantes", "name": "爱德蒙·唐泰斯", "role": "基督山伯爵", "note": "1815 年还是水手，后来用一笔财宝回到巴黎算账。" },
+        { "id": "villefort", "name": "维尔福", "role": "检察官", "note": "1815 年把唐泰斯送进监狱，复辟和七月王朝里他都在司法系统里。" }
+      ],
+      "deeds": [
+        { "year": "1815年", "title": "百日王朝期间被捕", "impact": "罪名来自一封被当成政治证据的信。" },
+        { "year": "1838年", "title": "巴黎的清算", "impact": "故事的后半发生在七月王朝，不是 1832 年的街垒。" }
+      ]
+    },
+    {
+      "id": "hard-times",
+      "title": "《艰难时世》",
+      "originalTitle": "Hard Times",
+      "author": "查尔斯·狄更斯",
+      "pubYear": "1854年",
+      "track": "uk",
+      "crossTracks": [],
+      "primaryEraId": "uk-industrial",
+      "scope": "period",
+      "yearRange": [1854, 1854],
+      "eventIds": ["uk-coke"],
+      "historicalAnchor": "1854 年出版时的英国工业城镇",
+      "spineColor": "#334E68",
+      "accentColor": "#C5B382",
+      "background": "1854 年在《家常话》周刊连载。焦煤镇是虚构地名，写的是作者眼前的工厂、学校和工会，不是一段被标明起讫的编年。所以只挂在出版这一年。",
+      "characters": [
+        { "id": "gradgrind", "name": "葛擂硬", "role": "议员兼办学者", "note": "他用事实和数字管孩子，小说让这套办法在他自己家里破裂。" }
+      ],
+      "deeds": [
+        { "year": "1854年", "title": "周刊连载", "impact": "连载的时候，英国工业城镇的劳资冲突已经是公开题目。" }
+      ]
+    },
+    {
+      "id": "war-and-peace",
+      "title": "《战争与和平》",
+      "originalTitle": "War and Peace",
+      "author": "列夫·托尔斯泰",
+      "pubYear": "1869年",
+      "track": "russia",
+      "crossTracks": ["france"],
+      "primaryEraId": "ru-napoleon",
+      "scope": "event",
+      "yearRange": [1805, 1820],
+      "eventIds": ["ru-1812"],
+      "historicalAnchor": "1805 年到约 1820 年，中心是 1812 年",
+      "spineColor": "#5C2B4D",
+      "accentColor": "#D8BE8B",
+      "background": "1865 到 1869 年写成，通常以 1869 年的单行本为出版年。正文从 1805 年的奥斯特利茨写到 1812 年的博罗季诺和莫斯科大火，尾声在 1820 年前后。它不写 1861 年废除农奴制。",
+      "characters": [
+        { "id": "pierre", "name": "皮埃尔", "role": "别祖霍夫伯爵", "note": "1812 年他以平民的身份走到博罗季诺，后来在占领下的莫斯科被俘。" },
+        { "id": "kutuzov", "name": "库图佐夫", "role": "俄军统帅", "note": "小说里他决定在博罗季诺接战，然后放弃莫斯科。" }
+      ],
+      "deeds": [
+        { "year": "1805年", "title": "奥斯特利茨", "impact": "安德烈在这一仗里受伤。小说不是从 1812 年才开始。" },
+        { "year": "1812年", "title": "博罗季诺与莫斯科大火", "impact": "这一年是书的中心，也是它和法国历史线相交的地方。" }
+      ]
+    },
+    {
+      "id": "berlin-alexanderplatz",
+      "title": "《柏林亚历山大广场》",
+      "originalTitle": "Berlin Alexanderplatz",
+      "author": "阿尔弗雷德·德布林",
+      "pubYear": "1929年",
+      "track": "germany",
+      "crossTracks": [],
+      "primaryEraId": "de-weimar",
+      "scope": "period",
+      "yearRange": [1927, 1929],
+      "eventIds": ["de-berlin"],
+      "historicalAnchor": "1927 到 1929 年的柏林",
+      "spineColor": "#4A5538",
+      "accentColor": "#C8C29B",
+      "background": "1929 年出版。弗兰茨·毕勃科普夫出狱后的故事放在魏玛共和国最后几年的柏林，大约从 1927 年写到 1929 年。1933 年共和国结束，那是这本书之后的事。",
+      "characters": [
+        { "id": "biberkopf", "name": "弗兰茨·毕勃科普夫", "role": "出狱的搬运工", "note": "他想在亚历山大广场一带做个守法的人，城市没有留给他这个位置。" }
+      ],
+      "deeds": [
+        { "year": "1929年", "title": "小说出版", "impact": "出版这一年，魏玛柏林的失业和政治暴力都已经很重。" }
+      ]
+    },
+    {
+      "id": "the-prince",
+      "title": "《君主论》",
+      "originalTitle": "Il Principe",
+      "author": "尼科洛·马基雅维利",
+      "pubYear": "1532年刊行",
+      "track": "italy",
+      "crossTracks": [],
+      "primaryEraId": "it-renaissance",
+      "scope": "event",
+      "yearRange": [1513, 1513],
+      "eventIds": ["it-prince"],
+      "historicalAnchor": "1513 年写成，1532 年才刊行",
+      "spineColor": "#7A4928",
+      "accentColor": "#DEC09A",
+      "background": "马基雅维利在 1513 年失势后写成这本小书，献给美第奇家族。刊印要到 1532 年，他已经去世。书讨论的是意大利战争里的城邦和军队，不是 1861 年或 1870 年的意大利统一。",
+      "characters": [
+        { "id": "borgia", "name": "切萨雷·博尔贾", "role": "书中的政治样本", "note": "马基雅维利拿他说明一个新君主怎样取得并失去罗曼尼亚。" }
+      ],
+      "deeds": [
+        { "year": "1513年", "title": "在乡间写成", "impact": "这一年他已经不在佛罗伦萨政府里。" },
+        { "year": "1532年", "title": "刊行", "impact": "写成和出版相隔十九年，不能把 1532 年当成书里的事件年。" }
+      ]
+    },
+    {
+      "id": "great-gatsby",
+      "title": "《了不起的盖茨比》",
+      "originalTitle": "The Great Gatsby",
+      "author": "F·司各特·菲茨杰拉德",
+      "pubYear": "1925年",
+      "track": "us",
+      "crossTracks": [],
+      "primaryEraId": "us-roaring",
+      "scope": "period",
+      "yearRange": [1922, 1922],
+      "eventIds": ["us-gatsby"],
+      "historicalAnchor": "1922 年夏天的长岛",
+      "spineColor": "#8A5A1A",
+      "accentColor": "#E5CA8D",
+      "background": "1925 年出版。叙述者把故事的时间写明是 1922 年夏天，地点在纽约附近的长岛，背景里有禁酒令。书没有写到 1929 年的股市崩盘，也不能把故事跨度拉成 1922 到 1929。",
+      "characters": [
+        { "id": "gatsby", "name": "杰伊·盖茨比", "role": "西卵的主人", "note": "他用一场场宴会等一个 1917 年认识的人，故事本身停在 1922 年。" }
+      ],
+      "deeds": [
+        { "year": "1922年", "title": "长岛的那个夏天", "impact": "这是小说标明的年份。1929 年的崩盘要等四年后的另一本书。" }
+      ]
+    }
+  ],
+  "mapNodes": [
+    {
+      "trackId": "china",
+      "x": 472,
+      "y": 102,
+      "regionTag": "亚洲 · 中国",
+      "summary": "隋、唐、五代、宋、元、明、清。通代书和只写一段的书分开挂。"
+    },
+    {
+      "trackId": "us",
+      "x": 142,
+      "y": 96,
+      "regionTag": "美洲 · 美国",
+      "summary": "《了不起的盖茨比》写 1922 年夏天，1925 年出版。"
+    },
+    {
+      "trackId": "france",
+      "x": 318,
+      "y": 88,
+      "regionTag": "西欧 · 革命与复辟",
+      "summary": "《双城记》对 1775–1794 年，《基督山伯爵》对 1815–1838 年。"
+    },
+    {
+      "trackId": "uk",
+      "x": 302,
+      "y": 72,
+      "regionTag": "西欧 · 1854 年的工业城镇",
+      "summary": "《艰难时世》是 1854 年的连载，写当时的工厂城镇。"
+    },
+    {
+      "trackId": "russia",
+      "x": 386,
+      "y": 68,
+      "regionTag": "东欧 · 1805–1820",
+      "summary": "《战争与和平》从 1805 年写到约 1820 年，中心是 1812 年。"
+    },
+    {
+      "trackId": "germany",
+      "x": 338,
+      "y": 78,
+      "regionTag": "中欧 · 魏玛晚期",
+      "summary": "《柏林亚历山大广场》写 1927–1929 年，1929 年出版。"
+    },
+    {
+      "trackId": "italy",
+      "x": 336,
+      "y": 106,
+      "regionTag": "南欧 · 意大利战争",
+      "summary": "《君主论》1513 年写成，1532 年刊行。不把 1870 年的统一算进这本书。"
+    }
+  ]
+}

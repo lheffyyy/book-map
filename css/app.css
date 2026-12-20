@@ -57,6 +57,17 @@ body {
   color: #fff;
 }
 
+.book-link.atlas-back {
+  margin-top: 18px;
+  font-size: 13px;
+  color: var(--muted);
+  background: transparent;
+}
+
+.book-link.atlas-back:hover {
+  color: var(--accent);
+}
+
 .main {
   flex: 1;
   min-width: 0;
@@ -142,7 +153,51 @@ body {
 
 .famous a:hover { text-decoration: underline; }
 
-h2, h3 { margin: 0 0 8px; font-weight: 700; }
+h1, h2, h3 { margin: 0 0 8px; font-weight: 700; }
+
+.line-head,
+.line-intro,
+.book-card {
+  max-width: 980px;
+  margin-right: auto;
+  margin-left: auto;
+}
+
+.line-head h1 { font-size: 28px; }
+
+.line-intro { color: var(--muted); }
+
+.placed-books {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.placed-book {
+  display: block;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #f7f1e6;
+  color: inherit;
+  text-decoration: none;
+}
+
+.placed-book strong,
+.placed-book span { display: block; }
+
+.placed-book span {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.book-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.book-card .meta { color: var(--muted); margin: 0; }
 
 h2 a, .crumb a, .person-chip {
   color: var(--accent);

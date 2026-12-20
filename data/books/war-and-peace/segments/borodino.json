@@ -1,0 +1,41 @@
+{
+  "id": "borodino",
+  "title": "博罗季诺",
+  "timeLabel": "1812",
+  "summary": "俄军在莫斯科前方与法军会战。库图佐夫打了这一仗，随后决定放弃莫斯科，把军队留下来。",
+  "events": [
+    {
+      "id": "borodino-battle",
+      "title": "博罗季诺",
+      "summary": "1812 年 9 月的大会战，双方伤亡都很重。第二天俄军没有再守住原来的阵地。"
+    },
+    {
+      "id": "leave-moscow",
+      "title": "放弃莫斯科",
+      "summary": "库图佐夫不再在城下决战。法军进入一座开始燃烧的城，冬天的撤退把这支军队耗尽。"
+    }
+  ],
+  "people": [
+    {
+      "id": "kutuzov",
+      "name": "库图佐夫",
+      "core": true,
+      "summary": "俄军统帅。他在博罗季诺把军队留在战场上，会战之后选择保存这支军队，把莫斯科让出去。",
+      "eventIds": ["borodino-battle", "leave-moscow"]
+    },
+    {
+      "id": "andrei",
+      "name": "安德烈",
+      "core": true,
+      "summary": "再次从军，站在预备队里。博罗季诺那天他受了致命伤，对周围的仇恨松了下来。",
+      "eventIds": ["borodino-battle"]
+    },
+    {
+      "id": "pierre",
+      "name": "彼埃尔",
+      "core": true,
+      "summary": "穿着白领带到了战场上。他不懂阵线怎么排，却在炮位中间看见战争落在具体的人身上。",
+      "eventIds": ["borodino-battle"]
+    }
+  ]
+}

@@ -4,9 +4,13 @@ import {
   linkedEvents,
   parseHash,
   partitionPeople,
+  renderBookCard,
+  renderHistoryLine,
   renderPeople,
   renderPerson,
   renderReignLine,
+  renderSegments,
+  renderSidebar,
 } from '../js/app.js';
 
 const book = { id: 'ming-those-things', title: '明朝那些事儿' };
@@ -60,20 +64,29 @@ const reign = {
   ],
 };
 
-test('parseHash reads book, reign, and person', () => {
+test('parseHash reads a history line and a book', () => {
   assert.deepEqual(parseHash(''), {
+    kind: 'atlas',
+    lineId: null,
+    eventId: null,
     bookId: null,
-    reignId: null,
+    segmentId: null,
     personId: null,
   });
-  assert.deepEqual(parseHash('#/ming-those-things'), {
-    bookId: 'ming-those-things',
-    reignId: null,
+  assert.deepEqual(parseHash('#/atlas'), {
+    kind: 'atlas',
+    lineId: null,
+    eventId: null,
+    bookId: null,
+    segmentId: null,
     personId: null,
   });
   assert.deepEqual(parseHash('#/ming-those-things/yongle/zheng-he'), {
+    kind: 'classic',
+    lineId: null,
+    eventId: null,
     bookId: 'ming-those-things',
-    reignId: 'yongle',
+    segmentId: 'yongle',
     personId: 'zheng-he',
   });
 });
@@ -105,6 +118,12 @@ test('reign line is a vertical timeline with portrait, lifespan, and famous peop
   assert.match(html, /下西洋/);
   assert.match(html, /船队多次远航/);
   assert.match(html, /#\/ming-those-things\/yongle/);
+});
+
+test('ming timeline links back to the china line', () => {
+  const html = renderReignLine(book, [reign], { line: { id: 'china', title: '中国' } });
+  assert.match(html, /href="#\/line\/china"/);
+  assert.match(html, /返回中国/);
 });
 
 test('people view is a rank hierarchy and hides cards until a person is chosen', () => {
@@ -152,4 +171,115 @@ test('person view places the person beside linked events', () => {
 test('person view explains a missing link', () => {
   const html = renderPerson(book, reign, reign.people[2]);
   assert.match(html, /没有与大事记相连的记录/);
+});
+
+test('sidebar switches china, america, and europe', () => {
+  const html = renderSidebar(
+    [
+      { id: 'china', title: '中国' },
+      { id: 'america', title: '美国' },
+      { id: 'europe', title: '欧洲' },
+    ],
+    'europe',
+  );
+  assert.match(html, /href="#\/line\/china"/);
+  assert.match(html, /href="#\/line\/america"/);
+  assert.match(html, /href="#\/line\/europe"[^>]*class="book-link is-active"|class="book-link is-active"[^>]*href="#\/line\/europe"/);
+  assert.match(html, /历史线/);
+});
+
+test('history line lists events and the books placed on them', () => {
+  const html = renderHistoryLine(
+    { id: 'europe', title: '欧洲', span: '1805–1878', intro: '十九世纪的俄国。' },
+    [{
+      id: '1812-russia',
+      title: '拿破仑侵俄',
+      years: '1812',
+      summary: '法军进入俄国。',
+      books: [{
+        id: 'war-and-peace',
+        title: '战争与和平',
+        href: '#/book/war-and-peace',
+        years: '1805–1820',
+        written: '1863–1869',
+        summary: '写这场战争里的贵族。',
+      }],
+    }, {
+      id: 'decembrists',
+      title: '十二月党人',
+      years: '1825',
+      summary: '贵族军官起事失败。',
+      books: [],
+    }],
+  );
+  assert.match(html, /十九世纪的俄国/);
+  assert.match(html, /拿破仑侵俄/);
+  assert.match(html, /href="#\/line\/europe\/1812-russia"/);
+  assert.match(html, /href="#\/book\/war-and-peace"/);
+  assert.match(html, /1863–1869/);
+  assert.match(html, /这一事件还没有对应的书/);
+});
+
+test('a focused event links back to its line', () => {
+  const html = renderHistoryLine(
+    { id: 'europe', title: '欧洲', span: '1805–1878' },
+    [{
+      id: '1812-russia',
+      title: '拿破仑侵俄',
+      years: '1812',
+      summary: '法军进入俄国。',
+      books: [],
+    }],
+    { focused: true },
+  );
+  assert.match(html, /href="#\/line\/europe"/);
+  assert.match(html, /返回欧洲/);
+});
+
+test('a book without segments shows a card back to its events', () => {
+  const html = renderBookCard(
+    { id: 'anna-karenina', title: '安娜·卡列尼娜', author: '列夫·托尔斯泰' },
+    { years: '1870年代', written: '1875–1877', summary: '改革之后的俄国社会。' },
+    { id: 'europe', title: '欧洲' },
+    [{ id: 'emancipation', title: '农奴制改革', href: '#/line/europe/emancipation' }],
+  );
+  assert.match(html, /列夫·托尔斯泰/);
+  assert.match(html, /1875–1877/);
+  assert.match(html, /href="#\/line\/europe"/);
+  assert.match(html, /返回欧洲/);
+  assert.match(html, /href="#\/line\/europe\/emancipation"/);
+  assert.match(html, /农奴制改革/);
+});
+
+test('generic book links a person to an event', () => {
+  const segment = {
+    id: 'borodino',
+    title: '博罗季诺',
+    timeLabel: '1812',
+    summary: '莫斯科前方的会战。',
+    events: [{ id: 'borodino', title: '博罗季诺', summary: '双方伤亡都很大。' }],
+    people: [{
+      id: 'kutuzov',
+      name: '库图佐夫',
+      core: true,
+      summary: '俄军统帅。',
+      eventIds: ['borodino'],
+    }],
+  };
+  const html = renderSegments(
+    { id: 'war-and-peace', title: '战争与和平' },
+    [segment],
+    { line: { id: 'europe', title: '欧洲' } },
+  );
+  assert.match(html, /href="#\/book\/war-and-peace\/borodino\/kutuzov"/);
+  assert.match(html, /博罗季诺/);
+  assert.match(html, /href="#\/line\/europe"/);
+  const person = renderPerson(
+    { id: 'war-and-peace', title: '战争与和平' },
+    segment,
+    segment.people[0],
+  );
+  assert.match(person, /库图佐夫/);
+  assert.match(person, /返回这一段/);
+  assert.match(person, /href="#\/book\/war-and-peace\/borodino"/);
 });

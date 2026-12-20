@@ -129,6 +129,82 @@ test('rejects the Ming book when reign order differs from the spec', () => {
   assert.equal(MING_REIGN_ORDER.length, 17);
 });
 
+test('rejects a placement that points at a missing event', () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'book-map-'));
+  writeCatalog(root, ['alpha'], 'sample-book');
+  writeJson(path.join(root, 'data/lines.json'), {
+    lines: [{ id: 'europe', title: '欧洲', file: 'data/lines/europe/line.json' }],
+  });
+  writeJson(path.join(root, 'data/lines/europe/line.json'), {
+    id: 'europe',
+    title: '欧洲',
+    span: '1805–1815',
+    intro: '这一段从俄国看起。',
+    events: ['napoleonic-wars'],
+  });
+  writeJson(path.join(root, 'data/lines/europe/events/napoleonic-wars.json'), {
+    id: 'napoleonic-wars',
+    title: '拿破仑战争',
+    years: '1803–1815',
+    summary: '法国与欧洲各国长期交战。',
+  });
+  writeJson(path.join(root, 'data/placements.json'), {
+    placements: [{
+      bookId: 'sample-book',
+      lineId: 'europe',
+      years: '1805',
+      written: '1869',
+      summary: '写这场战争。',
+      eventIds: ['missing-event'],
+    }],
+  });
+  const result = validateData(root);
+  assert.equal(result.ok, false);
+  assert.match(result.errors.join('\n'), /missing-event/);
+});
+
+test('accepts a card book placed on an existing event', () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'book-map-'));
+  const bookFile = 'data/books/anna/book.json';
+  writeJson(path.join(root, 'data/books.json'), {
+    books: [{ id: 'anna-karenina', title: '安娜·卡列尼娜', bookFile }],
+  });
+  writeJson(path.join(root, bookFile), {
+    id: 'anna-karenina',
+    title: '安娜·卡列尼娜',
+    author: '列夫·托尔斯泰',
+    template: 'card',
+  });
+  writeJson(path.join(root, 'data/lines.json'), {
+    lines: [{ id: 'europe', title: '欧洲', file: 'data/lines/europe/line.json' }],
+  });
+  writeJson(path.join(root, 'data/lines/europe/line.json'), {
+    id: 'europe',
+    title: '欧洲',
+    span: '1861',
+    intro: '改革之后。',
+    events: ['emancipation'],
+  });
+  writeJson(path.join(root, 'data/lines/europe/events/emancipation.json'), {
+    id: 'emancipation',
+    title: '农奴制改革',
+    years: '1861',
+    summary: '农民获得人身自由。',
+  });
+  writeJson(path.join(root, 'data/placements.json'), {
+    placements: [{
+      bookId: 'anna-karenina',
+      lineId: 'europe',
+      years: '1870年代',
+      written: '1875–1877',
+      summary: '改革之后的庄园和彼得堡。',
+      eventIds: ['emancipation'],
+    }],
+  });
+  const result = validateData(root);
+  assert.equal(result.ok, true, result.errors.join('\n'));
+});
+
 test('the repository data directory is valid', () => {
   const root = path.join(import.meta.dirname, '..');
   const result = validateData(root);

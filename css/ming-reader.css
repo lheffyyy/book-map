@@ -1,0 +1,376 @@
+/* Ming timeline inside ChronoAtlas — same tokens as chronoatlas.css */
+
+body[data-mode="classic"] #app { display: block; }
+
+.ming-reader { min-height: 100vh; background: var(--paper); }
+
+.reader-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(246, 243, 236, 0.95);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+}
+
+.reader-topbar-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 0;
+}
+
+.reader-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 12px 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 13px;
+}
+
+.reader-back::before {
+  content: "‹";
+  font-size: 18px;
+  line-height: 1;
+}
+
+.reader-back:hover { border-color: var(--accent); color: var(--accent); }
+
+.reader-title {
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.reader-main {
+  padding: 24px 0 48px;
+}
+
+.ming-reader .timeline {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 8px 0 8px 36px;
+}
+
+.ming-reader .timeline::before {
+  content: "";
+  position: absolute;
+  left: 11px;
+  top: 8px;
+  bottom: 8px;
+  width: 2px;
+  background: #c4b4a4;
+}
+
+.ming-reader .timeline-item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  gap: 18px;
+}
+
+.ming-reader .timeline-marker {
+  position: absolute;
+  left: -30px;
+  top: 24px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 3px solid var(--paper);
+}
+
+.ming-reader .timeline-side,
+.ming-reader .timeline-main,
+.ming-reader .event-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.ming-reader .portrait {
+  width: 148px;
+  height: 196px;
+  object-fit: cover;
+  object-position: top center;
+  border-radius: 8px;
+  background: var(--sand);
+  display: block;
+  margin-bottom: 12px;
+}
+
+.ming-reader .lifespan,
+.ming-reader .famous span,
+.ming-reader .years { color: var(--muted); }
+
+.ming-reader .famous { margin: 8px 0 0; }
+
+.ming-reader .famous span { display: block; font-size: 12px; }
+
+.ming-reader .famous a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.ming-reader .famous a:hover { text-decoration: underline; }
+
+.ming-reader h2, .ming-reader h3 { margin: 0 0 8px; font-weight: 700; }
+
+.ming-reader h2 a, .ming-reader .crumb a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.ming-reader h2 a:hover, .ming-reader .crumb a:hover { text-decoration: underline; }
+
+.ming-reader .crumb {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 16px;
+  margin: 0 0 22px;
+  font-size: 14px;
+}
+
+.ming-reader .crumb-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 12px 4px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--card);
+  line-height: 1.5;
+}
+
+.ming-reader .crumb-back::before {
+  content: "‹";
+  font-size: 18px;
+  line-height: 1;
+}
+
+.ming-reader .crumb-back:hover {
+  text-decoration: none;
+  border-color: var(--accent);
+}
+
+.ming-reader .crumb-here {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+}
+
+.ming-reader .crumb-sep { color: #c4b8a8; }
+
+.ming-reader .biography, .ming-reader .summary, .ming-reader .message { margin: 8px 0 12px; }
+
+.ming-reader .events {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 12px;
+}
+
+.ming-reader .events li { margin-bottom: 8px; }
+
+.ming-reader .events strong { display: block; }
+
+.ming-reader .org {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  margin: 8px 0 20px;
+}
+
+.ming-reader .org-box {
+  min-width: 112px;
+  max-width: 160px;
+  margin: 0;
+  padding: 8px 12px;
+  border: 1px solid var(--ink);
+  border-radius: 2px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  line-height: 1.35;
+  text-align: center;
+  cursor: pointer;
+}
+
+.ming-reader .org-box small {
+  display: block;
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.ming-reader .org-box.is-emperor,
+.ming-reader .org-box.is-selected {
+  background: #f6e29a;
+  cursor: default;
+}
+
+.ming-reader .org-box.is-selected { cursor: pointer; }
+
+.ming-reader .org-level {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.ming-reader .org-stem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 42px;
+}
+
+.ming-reader .org-stem::before {
+  content: "";
+  width: 1px;
+  flex: 1;
+  background: var(--ink);
+}
+
+.ming-reader .org-stem span {
+  background: var(--paper);
+  color: var(--muted);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  padding: 0 6px;
+}
+
+.ming-reader .org-tree {
+  display: flex;
+  justify-content: center;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.ming-reader .org-person {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  padding: 22px 14px 0;
+}
+
+.ming-reader .org-person::before,
+.ming-reader .org-person::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  width: 50%;
+  height: 22px;
+  border-top: 1px solid var(--ink);
+}
+
+.ming-reader .org-person::before { right: 50%; }
+.ming-reader .org-person::after { left: 50%; border-left: 1px solid var(--ink); }
+.ming-reader .org-person:first-child::before { border: 0; }
+.ming-reader .org-person:last-child::after { border-top: 0; border-left: 0; }
+.ming-reader .org-person:last-child::before { border-right: 1px solid var(--ink); }
+.ming-reader .org-person:only-child::before { display: none; }
+.ming-reader .org-person:only-child::after {
+  left: 50%;
+  width: 0;
+  border-top: 0;
+  border-left: 1px solid var(--ink);
+}
+
+.ming-reader .legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  list-style: none;
+  padding: 0;
+  margin: 0 0 16px;
+}
+
+.ming-reader .legend li { display: flex; align-items: center; gap: 6px; }
+
+.ming-reader .legend i {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.ming-reader .ministers {
+  max-width: 560px;
+  margin: 8px auto 0;
+}
+
+.ming-reader .minister-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-left-width: 6px;
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+
+.ming-reader .minister-card h3 { margin-bottom: 4px; }
+
+.ming-reader .minister-card h4 { margin: 10px 0 4px; font-size: 14px; }
+
+.ming-reader .faction { color: var(--muted); margin: 0; }
+
+.ming-reader button {
+  border: 1px dashed rgba(28, 27, 24, 0.25);
+  background: transparent;
+  color: var(--ink);
+  border-radius: 8px;
+  padding: 6px 12px;
+  font: inherit;
+  cursor: pointer;
+}
+
+.ming-reader .relation {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 16px 0;
+}
+
+.ming-reader .person-name {
+  background: var(--accent);
+  color: #fff;
+  border-radius: 999px;
+  padding: 8px 14px;
+  flex: 0 0 auto;
+}
+
+.ming-reader .relation-line {
+  width: 48px;
+  height: 2px;
+  background: var(--accent);
+  flex: 0 0 auto;
+}
+
+.ming-reader .event-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.ming-reader .message { color: var(--accent); }
+
+@media (max-width: 720px) {
+  .ming-reader .timeline { padding-left: 28px; }
+  .ming-reader .timeline-item { grid-template-columns: 1fr; }
+  .ming-reader .timeline-marker { left: -22px; }
+  .ming-reader .relation { align-items: flex-start; flex-direction: column; }
+  .ming-reader .relation-line { width: 2px; height: 28px; }
+  .reader-topbar-row { flex-direction: column; align-items: flex-start; }
+}
