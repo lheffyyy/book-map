@@ -1,0 +1,7 @@
+{
+  "id": "europe",
+  "title": "欧洲",
+  "span": "1805–1878",
+  "intro": "这一段先从十九世纪的俄国看起。书挂在它所写的年份上，写作年份写在书卡上。",
+  "events": ["napoleonic-wars", "1812-russia", "decembrists", "emancipation", "russo-turkish"]
+}

@@ -1,12 +1,43 @@
+const CLASSIC_BOOK_ID = 'ming-those-things';
+
 export function parseHash(hash) {
   const raw = String(hash || '').replace(/^#/, '').replace(/^\/+/, '');
-  if (!raw) return { bookId: null, reignId: null, personId: null };
-  const [bookId, reignId, personId] = raw.split('/').filter(Boolean);
-  return {
-    bookId: bookId || null,
-    reignId: reignId || null,
-    personId: personId || null,
+  const parts = raw.split('/').filter(Boolean);
+  const empty = {
+    kind: null,
+    lineId: null,
+    eventId: null,
+    bookId: null,
+    segmentId: null,
+    personId: null,
   };
+  if (parts.length === 0 || parts[0] === 'atlas') return { ...empty, kind: 'atlas' };
+  if (parts[0] === 'line') {
+    return { ...empty, kind: 'line', lineId: parts[1] || null, eventId: parts[2] || null };
+  }
+  if (parts[0] === CLASSIC_BOOK_ID) {
+    return {
+      ...empty,
+      kind: 'classic',
+      bookId: CLASSIC_BOOK_ID,
+      segmentId: parts[1] || null,
+      personId: parts[2] || null,
+    };
+  }
+  const bookParts = parts[0] === 'book' ? parts.slice(1) : parts;
+  return {
+    ...empty,
+    kind: 'book',
+    bookId: bookParts[0] || null,
+    segmentId: bookParts[1] || null,
+    personId: bookParts[2] || null,
+  };
+}
+
+export function isClassicReaderRoute(hash) {
+  const route = parseHash(hash);
+  return route.kind === 'classic'
+    || (route.kind === 'book' && route.bookId === CLASSIC_BOOK_ID);
 }
 
 export function partitionPeople(people) {
@@ -35,27 +66,49 @@ export function escapeHtml(value) {
     .replaceAll('"', '&quot;');
 }
 
+function classicLinks(book) {
+  return book.id === CLASSIC_BOOK_ID;
+}
+
 function reignHref(book, reign) {
-  return `#/${book.id}/${reign.id}`;
+  return classicLinks(book)
+    ? `#/${book.id}/${reign.id}`
+    : `#/book/${book.id}/${reign.id}`;
 }
 
 function personHref(book, reign, person) {
-  return `#/${book.id}/${reign.id}/${person.id}`;
+  return classicLinks(book)
+    ? `#/${book.id}/${reign.id}/${person.id}`
+    : `#/book/${book.id}/${reign.id}/${person.id}`;
+}
+
+function lineBack(line) {
+  if (!line) return '';
+  return `<nav class="crumb" aria-label="位置"><a class="crumb-back" href="#/line/${escapeHtml(line.id)}">返回${escapeHtml(line.title)}</a></nav>`;
 }
 
 export function renderMessage(text) {
   return `<p class="message">${escapeHtml(text)}</p>`;
 }
 
-export function renderSidebar(books, activeId) {
-  const links = books.map((book) => {
-    const active = book.id === activeId ? ' is-active' : '';
-    return `<a class="book-link${active}" href="#/${escapeHtml(book.id)}">${escapeHtml(book.title)}</a>`;
+export function renderSidebar(lines, activeLineId) {
+  const links = (lines || []).map((line) => {
+    const active = line.id === activeLineId ? ' is-active' : '';
+    return `<a class="book-link${active}" href="#/line/${escapeHtml(line.id)}">${escapeHtml(line.title)}</a>`;
   }).join('');
-  return `<aside class="sidebar"><div class="brand">阅读概览图</div><div class="sidebar-label">书籍</div>${links}</aside>`;
+  return `<aside class="sidebar"><div class="brand">阅读概览图</div><div class="sidebar-label">历史线</div>${links}</aside>`;
 }
 
-export function renderReignLine(book, reigns) {
+export function renderBookSidebar(books, activeId) {
+  const links = (books || []).map((book) => {
+    const active = book.id === activeId ? ' is-active' : '';
+    const href = book.id === CLASSIC_BOOK_ID ? `#/${book.id}` : `#/book/${book.id}`;
+    return `<a class="book-link${active}" href="${href}">${escapeHtml(book.title)}</a>`;
+  }).join('');
+  return `<aside class="sidebar"><div class="brand">阅读概览图</div><div class="sidebar-label">书籍</div>${links}<a class="book-link atlas-back" href="#/atlas">返回历史书脉</a></aside>`;
+}
+
+export function renderReignLine(book, reigns, options = {}) {
   const cards = reigns.map((reign) => {
     const events = (reign.events || []).map((event) => (
       `<li><strong>${escapeHtml(event.title)}</strong><span>${escapeHtml(event.summary)}</span></li>`
@@ -83,7 +136,68 @@ export function renderReignLine(book, reigns) {
       </div>
     </article>`;
   }).join('');
-  return `<section class="timeline">${cards}</section>`;
+  return `${lineBack(options.line)}<section class="timeline">${cards}</section>`;
+}
+
+export function renderHistoryLine(line, events, options = {}) {
+  const items = (events || []).map((event) => {
+    const books = (event.books || []).map((book) => (
+      `<a class="placed-book" href="${escapeHtml(book.href)}"><strong>${escapeHtml(book.title)}</strong><span>所写 ${escapeHtml(book.years || '')}</span><span>写作 ${escapeHtml(book.written || '')}</span><span>${escapeHtml(book.summary || '')}</span></a>`
+    )).join('');
+    return `<article class="timeline-item">
+      <div class="timeline-marker"></div>
+      <div class="timeline-side">
+        <h2><a href="#/line/${escapeHtml(line.id)}/${escapeHtml(event.id)}">${escapeHtml(event.title)}</a></h2>
+        <p class="years">${escapeHtml(event.years || '')}</p>
+      </div>
+      <div class="timeline-main">
+        <p>${escapeHtml(event.summary || '')}</p>
+        <div class="placed-books">${books || renderMessage('这一事件还没有对应的书')}</div>
+      </div>
+    </article>`;
+  }).join('');
+  const intro = line.intro ? `<p class="line-intro">${escapeHtml(line.intro)}</p>` : '';
+  return `${options.focused ? lineBack(line) : ''}<header class="line-head"><h1>${escapeHtml(line.title)}</h1><p class="years">${escapeHtml(line.span || '')}</p></header>${intro}<section class="timeline">${items}</section>`;
+}
+
+export function renderBookCard(book, placement, line, eventLinks) {
+  const links = (eventLinks || []).map((event) => (
+    `<a class="placed-book" href="${escapeHtml(event.href)}">${escapeHtml(event.title)}</a>`
+  )).join('');
+  return `${lineBack(line)}<article class="book-card">
+    <h1>${escapeHtml(book.title)}</h1>
+    <p class="meta">${escapeHtml(book.author || '')}</p>
+    <p class="meta">所写 ${escapeHtml(placement?.years || '')}</p>
+    <p class="meta">写作 ${escapeHtml(placement?.written || '')}</p>
+    <p>${escapeHtml(placement?.summary || '')}</p>
+    <h2>对应的历史事件</h2>
+    <div class="placed-books">${links || renderMessage('还没有挂到历史事件上')}</div>
+  </article>`;
+}
+
+export function renderSegments(book, segments, options = {}) {
+  const cards = (segments || []).map((segment) => {
+    const events = (segment.events || []).map((event) => (
+      `<li><strong>${escapeHtml(event.title)}</strong><span>${escapeHtml(event.summary)}</span></li>`
+    )).join('');
+    const people = (segment.people || []).filter((person) => person.core).map((person) => (
+      `<a href="${personHref(book, segment, person)}">${escapeHtml(person.name)}</a>`
+    )).join('、');
+    return `<article class="timeline-item">
+      <div class="timeline-marker"></div>
+      <div class="timeline-side">
+        <h2><a href="#/book/${escapeHtml(book.id)}/${escapeHtml(segment.id)}">${escapeHtml(segment.title)}</a></h2>
+        <p class="years">${escapeHtml(segment.timeLabel || '')}</p>
+        <p class="famous"><span>人物</span>${people}</p>
+      </div>
+      <div class="timeline-main">
+        <p class="biography">${escapeHtml(segment.summary || '')}</p>
+        <h3>大事记</h3>
+        <ul class="events">${events}</ul>
+      </div>
+    </article>`;
+  }).join('');
+  return `${lineBack(options.line)}<header class="line-head"><h1>${escapeHtml(book.title)}</h1></header><section class="timeline">${cards}</section>`;
 }
 
 const FACTION_COLORS = ['#8c3a2f', '#2f5d50', '#3d4f7c', '#8a5a2a', '#6b4c7a', '#3f6f8c'];
@@ -158,7 +272,7 @@ export function renderPeople(book, reign, options = {}) {
   )).join('');
   return `<section class="people-view">
     <nav class="crumb" aria-label="位置">
-      <a class="crumb-back" href="#/${escapeHtml(book.id)}">返回主线</a>
+      <a class="crumb-back" href="${classicLinks(book) ? `#/${book.id}` : `#/book/${book.id}`}">返回主线</a>
       <span class="crumb-here">${escapeHtml(book.title)}<span class="crumb-sep">/</span>${escapeHtml(reign.eraName)}</span>
     </nav>
     <div class="org">
@@ -182,8 +296,8 @@ export function renderPerson(book, reign, person) {
     : `<div class="person-name">${escapeHtml(person.name)}</div>${renderMessage('没有与大事记相连的记录')}`;
   return `<section class="person-view">
     <nav class="crumb" aria-label="位置">
-      <a class="crumb-back" href="${reignHref(book, reign)}">返回这一朝</a>
-      <span class="crumb-here">${escapeHtml(book.title)}<span class="crumb-sep">/</span>${escapeHtml(reign.eraName)}<span class="crumb-sep">/</span>${escapeHtml(person.name)}</span>
+      <a class="crumb-back" href="${reignHref(book, reign)}">${reign.eraName ? '返回这一朝' : '返回这一段'}</a>
+      <span class="crumb-here">${escapeHtml(book.title)}<span class="crumb-sep">/</span>${escapeHtml(reign.eraName || reign.title || '')}<span class="crumb-sep">/</span>${escapeHtml(person.name)}</span>
     </nav>
     ${relation}
     <h3>简介</h3>
@@ -195,8 +309,29 @@ function shell(sidebar, main) {
   return `${sidebar}<main class="main">${main}</main>`;
 }
 
+function classicFrame(book, main) {
+  return `<div class="ming-reader">
+    <header class="reader-topbar">
+      <div class="wrap reader-topbar-row">
+        <a class="reader-back" href="#/atlas">返回历史书脉</a>
+        <span class="reader-title">${escapeHtml(book.title)}</span>
+      </div>
+    </header>
+    <main class="reader-main wrap">${main}</main>
+  </div>`;
+}
+
+function pageLayout(sidebar, book, main, options = {}) {
+  if (options.classic) return classicFrame(book, main);
+  return shell(sidebar, main);
+}
+
 function reignUrl(bookFile, reignId) {
   return `${bookFile.replace(/book\.json$/, '')}reigns/${reignId}.json`;
+}
+
+function segmentUrl(bookFile, segmentId) {
+  return `${bookFile.replace(/book\.json$/, '')}segments/${segmentId}.json`;
 }
 
 async function loadJson(url) {
@@ -207,23 +342,99 @@ async function loadJson(url) {
 
 const viewState = { key: '', moreExpanded: false, selectedId: '' };
 
+function attachBooks(line, events, placements) {
+  return events.map((event) => {
+    const books = placements
+      .filter((item) => item.lineId === line.id && (item.eventIds || []).includes(event.id))
+      .map((item) => ({
+        id: item.bookId,
+        title: item.title || item.bookId,
+        href: item.linkSegments ? `#/book/${item.bookId}/${event.id}` : `#/book/${item.bookId}`,
+        years: item.linkSegments ? event.years : item.years,
+        written: item.written,
+        summary: item.linkSegments ? '进入这一朝的人物和大事' : item.summary,
+      }));
+    return { ...event, books };
+  });
+}
+
+async function loadLineEvents(line, bookCatalog) {
+  if (line.eventsFromBook) {
+    const entry = (bookCatalog.books || []).find((book) => book.id === line.eventsFromBook);
+    if (!entry) throw new Error(line.eventsFromBook);
+    const book = await loadJson(entry.bookFile);
+    const reigns = [];
+    for (const id of book.reigns || []) reigns.push(await loadJson(reignUrl(entry.bookFile, id)));
+    return reigns.map((reign) => ({
+      id: reign.id,
+      title: `${reign.eraName} · ${reign.emperor}`,
+      years: reign.years,
+      summary: reign.biography,
+    }));
+  }
+  const events = [];
+  for (const id of line.events || []) {
+    events.push(await loadJson(`data/lines/${line.id}/events/${id}.json`));
+  }
+  return events;
+}
+
 export async function draw(root) {
-  let catalog;
+  let lineCatalog;
+  let bookCatalog;
+  let placementDoc;
   try {
-    catalog = await loadJson('data/books.json');
+    [lineCatalog, bookCatalog, placementDoc] = await Promise.all([
+      loadJson('data/lines.json'),
+      loadJson('data/books.json'),
+      loadJson('data/placements.json'),
+    ]);
   } catch {
     root.innerHTML = renderMessage('书目读取失败');
     return;
   }
-  const books = catalog.books || [];
+  const lines = lineCatalog.lines || [];
+  const books = bookCatalog.books || [];
+  const placements = (placementDoc.placements || []).map((item) => ({
+    ...item,
+    title: books.find((book) => book.id === item.bookId)?.title || item.bookId,
+  }));
   const route = parseHash(location.hash);
-  const bookId = route.bookId || books[0]?.id;
-  if (!route.bookId && bookId) {
-    location.hash = `#/${bookId}`;
+  if (!route.kind) {
+    location.hash = '#/line/china';
     return;
   }
-  const entry = books.find((book) => book.id === bookId);
-  const sidebar = renderSidebar(books, bookId);
+  if (route.kind === 'line') {
+    const entry = lines.find((line) => line.id === route.lineId);
+    const sidebar = renderSidebar(lines, route.lineId);
+    if (!entry) {
+      root.innerHTML = shell(sidebar, renderMessage('这条历史线还没有内容'));
+      return;
+    }
+    let line;
+    let events;
+    try {
+      line = await loadJson(entry.file);
+      events = attachBooks(line, await loadLineEvents(line, bookCatalog), placements);
+    } catch {
+      root.innerHTML = shell(sidebar, renderMessage('这条历史线还没有内容'));
+      return;
+    }
+    if (route.eventId && !events.some((event) => event.id === route.eventId)) {
+      root.innerHTML = shell(
+        sidebar,
+        renderMessage(`找不到这一事件：${route.eventId}`) + renderHistoryLine(line, events),
+      );
+      return;
+    }
+    const visible = route.eventId ? events.filter((event) => event.id === route.eventId) : events;
+    root.innerHTML = shell(sidebar, renderHistoryLine(line, visible, { focused: Boolean(route.eventId) }));
+    return;
+  }
+
+  const placement = placements.find((item) => item.bookId === route.bookId);
+  const sidebar = renderSidebar(lines, placement?.lineId);
+  const entry = books.find((book) => book.id === route.bookId);
   if (!entry) {
     root.innerHTML = shell(sidebar, renderMessage('这部书还没有可读内容'));
     return;
@@ -235,31 +446,64 @@ export async function draw(root) {
     root.innerHTML = shell(sidebar, renderMessage('这部书还没有可读内容'));
     return;
   }
-  if (!route.reignId) {
-    const reigns = [];
+  const lineEntry = lines.find((line) => line.id === placement?.lineId);
+  let line = null;
+  if (lineEntry) {
     try {
-      for (const id of book.reigns || []) reigns.push(await loadJson(reignUrl(entry.bookFile, id)));
+      line = await loadJson(lineEntry.file);
     } catch {
-      root.innerHTML = shell(sidebar, renderMessage('这部书还没有可读内容'));
-      return;
+      line = null;
     }
-    root.innerHTML = shell(sidebar, renderReignLine(book, reigns));
+  }
+  if (Array.isArray(book.reigns)) {
+    await drawReignBook(root, sidebar, book, entry, route, line);
     return;
   }
-  if (!book.reigns?.includes(route.reignId)) {
+  if (Array.isArray(book.segments)) {
+    await drawSegmentBook(root, sidebar, book, entry, route, line);
+    return;
+  }
+  let eventLinks = [];
+  if (line && placement) {
+    try {
+      const events = await loadLineEvents(line, bookCatalog);
+      eventLinks = placement.eventIds.map((id) => {
+        const event = events.find((item) => item.id === id);
+        return event ? { id, title: event.title, href: `#/line/${line.id}/${id}` } : null;
+      }).filter(Boolean);
+    } catch {
+      eventLinks = [];
+    }
+  }
+  root.innerHTML = shell(sidebar, renderBookCard(book, placement, line, eventLinks));
+}
+
+async function drawReignBook(root, sidebar, book, entry, route, line, options = {}) {
+  const layout = (main) => pageLayout(sidebar, book, main, options);
+  const loadReigns = async () => {
     const reigns = [];
-    for (const id of book.reigns || []) {
-      try {
-        reigns.push(await loadJson(reignUrl(entry.bookFile, id)));
-      } catch {
-        root.innerHTML = shell(sidebar, renderMessage('这部书还没有可读内容'));
-        return;
-      }
+    for (const id of book.reigns || []) reigns.push(await loadJson(reignUrl(entry.bookFile, id)));
+    return reigns;
+  };
+  if (!route.segmentId) {
+    try {
+      root.innerHTML = layout(renderReignLine(book, await loadReigns(), { line: options.classic ? null : line }));
+    } catch {
+      root.innerHTML = layout(renderMessage('这部书还没有可读内容'));
     }
-    root.innerHTML = shell(sidebar, renderMessage(`找不到这一朝：${route.reignId}`) + renderReignLine(book, reigns));
     return;
   }
-  const key = `${book.id}/${route.reignId}`;
+  if (!book.reigns?.includes(route.segmentId)) {
+    try {
+      root.innerHTML = layout(
+        renderMessage(`找不到这一朝：${route.segmentId}`) + renderReignLine(book, await loadReigns(), { line: options.classic ? null : line }),
+      );
+    } catch {
+      root.innerHTML = layout(renderMessage('这部书还没有可读内容'));
+    }
+    return;
+  }
+  const key = `${book.id}/${route.segmentId}`;
   if (viewState.key !== key) {
     viewState.key = key;
     viewState.moreExpanded = false;
@@ -267,43 +511,129 @@ export async function draw(root) {
   }
   let reign;
   try {
-    reign = await loadJson(reignUrl(entry.bookFile, route.reignId));
+    reign = await loadJson(reignUrl(entry.bookFile, route.segmentId));
+  } catch {
+    root.innerHTML = layout(renderMessage('这部书还没有可读内容'));
+    return;
+  }
+  if (!route.personId) {
+    root.innerHTML = layout(renderPeople(book, reign, viewState));
+    return;
+  }
+  const person = (reign.people || []).find((item) => item.id === route.personId);
+  if (!person) {
+    root.innerHTML = layout(
+      renderMessage(`找不到这个人：${route.personId}`) + renderPeople(book, reign, viewState),
+    );
+    return;
+  }
+  root.innerHTML = layout(renderPerson(book, reign, person));
+}
+
+async function drawSegmentBook(root, sidebar, book, entry, route, line) {
+  const loadSegments = async (ids) => {
+    const segments = [];
+    for (const id of ids) segments.push(await loadJson(segmentUrl(entry.bookFile, id)));
+    return segments;
+  };
+  if (!route.segmentId) {
+    try {
+      root.innerHTML = shell(sidebar, renderSegments(book, await loadSegments(book.segments || []), { line }));
+    } catch {
+      root.innerHTML = shell(sidebar, renderMessage('这部书还没有可读内容'));
+    }
+    return;
+  }
+  if (!book.segments?.includes(route.segmentId)) {
+    try {
+      root.innerHTML = shell(
+        sidebar,
+        renderMessage(`找不到这一段：${route.segmentId}`) + renderSegments(book, await loadSegments(book.segments || []), { line }),
+      );
+    } catch {
+      root.innerHTML = shell(sidebar, renderMessage('这部书还没有可读内容'));
+    }
+    return;
+  }
+  let segment;
+  try {
+    segment = await loadJson(segmentUrl(entry.bookFile, route.segmentId));
   } catch {
     root.innerHTML = shell(sidebar, renderMessage('这部书还没有可读内容'));
     return;
   }
   if (!route.personId) {
-    root.innerHTML = shell(sidebar, renderPeople(book, reign, viewState));
+    root.innerHTML = shell(sidebar, renderSegments(book, [segment], { line }));
     return;
   }
-  const person = (reign.people || []).find((item) => item.id === route.personId);
+  const person = (segment.people || []).find((item) => item.id === route.personId);
   if (!person) {
     root.innerHTML = shell(
       sidebar,
-      renderMessage(`找不到这个人：${route.personId}`) + renderPeople(book, reign, viewState),
+      renderMessage(`找不到这个人：${route.personId}`) + renderSegments(book, [segment], { line }),
     );
     return;
   }
-  root.innerHTML = shell(sidebar, renderPerson(book, reign, person));
+  root.innerHTML = shell(sidebar, renderPerson(book, segment, person));
 }
 
-function start() {
-  const root = document.querySelector('#app');
-  root.addEventListener('click', (event) => {
-    const select = event.target.closest('[data-action="select-person"]');
-    if (select) {
-      const id = select.dataset.personId;
-      viewState.selectedId = viewState.selectedId === id ? '' : id;
-      draw(root);
-      return;
-    }
-    const button = event.target.closest('[data-action="toggle-more"]');
-    if (!button) return;
-    viewState.moreExpanded = !viewState.moreExpanded;
-    draw(root);
-  });
-  window.addEventListener('hashchange', () => draw(root));
-  draw(root);
+function onClassicClick(event, root, drawFn) {
+  const select = event.target.closest('[data-action="select-person"]');
+  if (select) {
+    const id = select.dataset.personId;
+    viewState.selectedId = viewState.selectedId === id ? '' : id;
+    drawFn(root);
+    return true;
+  }
+  const button = event.target.closest('[data-action="toggle-more"]');
+  if (!button) return false;
+  viewState.moreExpanded = !viewState.moreExpanded;
+  drawFn(root);
+  return true;
 }
 
-if (typeof document !== 'undefined') start();
+export async function drawClassic(root) {
+  const raw = String(location.hash || '').replace(/^#/, '').replace(/^\/+/, '');
+  if (raw.startsWith('book/ming-those-things')) {
+    location.hash = `#/${raw.replace(/^book\//, '')}`;
+    return;
+  }
+  let catalog;
+  try {
+    catalog = await loadJson('data/books.json');
+  } catch {
+    root.innerHTML = renderMessage('书目读取失败');
+    return;
+  }
+  const books = catalog.books || [];
+  const entry = books.find((book) => book.id === CLASSIC_BOOK_ID);
+  const route = parseHash(location.hash);
+  if (!entry) {
+    root.innerHTML = classicFrame({ title: '明朝那些事儿' }, renderMessage('这部书还没有可读内容'));
+    return;
+  }
+  let book;
+  try {
+    book = await loadJson(entry.bookFile);
+  } catch {
+    root.innerHTML = classicFrame({ title: '《明朝那些事儿》' }, renderMessage('这部书还没有可读内容'));
+    return;
+  }
+  const classicRoute = {
+    bookId: CLASSIC_BOOK_ID,
+    segmentId: route.segmentId,
+    personId: route.personId,
+  };
+  await drawReignBook(root, null, book, entry, classicRoute, null, { classic: true });
+}
+
+export async function mountClassicReader(root, options = {}) {
+  const draw = () => drawClassic(root);
+  if (!options.wasMounted) {
+    root.addEventListener('click', (event) => {
+      if (onClassicClick(event, root, draw)) return;
+    });
+  }
+  await draw();
+  return true;
+}

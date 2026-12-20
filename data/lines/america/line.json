@@ -1,0 +1,7 @@
+{
+  "id": "america",
+  "title": "美国",
+  "span": "1850–1865",
+  "intro": "这一段从 1850 年的妥协走到内战。《汤姆叔叔的小屋》写的是战争之前的蓄奴社会。",
+  "events": ["compromise-1850", "secession", "civil-war"]
+}

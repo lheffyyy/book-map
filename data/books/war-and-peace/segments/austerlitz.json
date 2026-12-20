@@ -1,0 +1,29 @@
+{
+  "id": "austerlitz",
+  "title": "奥斯特利茨",
+  "timeLabel": "1805",
+  "summary": "俄奥联军在奥斯特利茨战败。安德烈倒在战场上，彼埃尔这时还在彼得堡的客厅里听人谈战争。",
+  "events": [
+    {
+      "id": "austerlitz-battle",
+      "title": "奥斯特利茨",
+      "summary": "1805 年 12 月，联军被拿破仑击溃。安德烈负伤之后，看着很高的天空，功名忽然变得很远。"
+    }
+  ],
+  "people": [
+    {
+      "id": "andrei",
+      "name": "安德烈",
+      "core": true,
+      "summary": "保尔康斯基公爵。他带着对拿破仑的好奇上战场，受伤之后，不再把这场战争看成个人的进身之阶。",
+      "eventIds": ["austerlitz-battle"]
+    },
+    {
+      "id": "pierre",
+      "name": "彼埃尔",
+      "core": true,
+      "summary": "别祖霍夫伯爵的私生子，忽然成为继承人。奥斯特利茨的战报先传到沙龙，他还没有走进军队。",
+      "eventIds": ["austerlitz-battle"]
+    }
+  ]
+}

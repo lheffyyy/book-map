@@ -1,0 +1,19 @@
+{
+  "lines": [
+    {
+      "id": "china",
+      "title": "中国",
+      "file": "data/lines/china/line.json"
+    },
+    {
+      "id": "america",
+      "title": "美国",
+      "file": "data/lines/america/line.json"
+    },
+    {
+      "id": "europe",
+      "title": "欧洲",
+      "file": "data/lines/europe/line.json"
+    }
+  ]
+}

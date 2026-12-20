@@ -1,0 +1,55 @@
+{
+  "placements": [
+    {
+      "bookId": "ming-those-things",
+      "lineId": "china",
+      "years": "1368–1644",
+      "written": "2006–2009",
+      "summary": "顺着明朝十六帝，把每一朝的人和大事连起来。",
+      "linkSegments": true,
+      "eventIds": [
+        "hongwu",
+        "jianwen",
+        "yongle",
+        "hongxi",
+        "xuande",
+        "zhengtong",
+        "jingtai",
+        "tianshun",
+        "chenghua",
+        "hongzhi",
+        "zhengde",
+        "jiajing",
+        "longqing",
+        "wanli",
+        "taichang",
+        "tianqi",
+        "chongzhen"
+      ]
+    },
+    {
+      "bookId": "war-and-peace",
+      "lineId": "europe",
+      "years": "1805–1812",
+      "written": "1863–1869",
+      "summary": "从奥斯特利茨写到莫斯科被占，几个贵族家庭被卷进拿破仑战争。",
+      "eventIds": ["napoleonic-wars", "1812-russia"]
+    },
+    {
+      "bookId": "anna-karenina",
+      "lineId": "europe",
+      "years": "1870年代",
+      "written": "1873–1877",
+      "summary": "农奴制改革之后，彼得堡和乡下庄园里的婚姻、信仰与地主生活。",
+      "eventIds": ["emancipation"]
+    },
+    {
+      "bookId": "uncle-toms-cabin",
+      "lineId": "america",
+      "years": "1850年代",
+      "written": "1852",
+      "summary": "写蓄奴家庭、被卖掉的人和向北的逃亡。书出在内战之前，讲的是妥协没有解决的那套制度。",
+      "eventIds": ["compromise-1850", "civil-war"]
+    }
+  ]
+}
